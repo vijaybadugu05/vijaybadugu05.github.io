@@ -53,12 +53,8 @@
             0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.34; }
             50% { transform: translate(-80px, -55px) scale(1.12); opacity: 0.50; }
         }
-        .gold-orb-1 {
-            animation: goldDriftOne 18s ease-in-out infinite;
-        }
-        .gold-orb-2 {
-            animation: goldDriftTwo 22s ease-in-out infinite;
-        }
+        .gold-orb-1 { animation: goldDriftOne 18s ease-in-out infinite; }
+        .gold-orb-2 { animation: goldDriftTwo 22s ease-in-out infinite; }
 
         /* Hero Gradient Typography with Generous Descender Clearance */
         .hero-gold-text {
@@ -70,37 +66,64 @@
             padding-bottom: 0.14em;
         }
 
-        /* Liquid Glass Card with Sweeping Gold Rim Light */
-        @keyframes goldBeamSweep {
-            0% { transform: translateX(-140%) rotate(22deg); }
-            45%, 100% { transform: translateX(260%) rotate(22deg); }
+        /* Moving Golden Edge Rim Highlights (Matching Reference Preview) */
+        @keyframes goldTopEdgeSlide {
+            0%, 100% { left: 10%; width: 34%; opacity: 0.55; }
+            50% { left: 56%; width: 36%; opacity: 0.98; }
+        }
+        @keyframes goldBottomEdgeSlide {
+            0%, 100% { right: 12%; width: 30%; opacity: 0.45; }
+            50% { right: 55%; width: 34%; opacity: 0.88; }
+        }
+        @keyframes goldSideEdgePulse {
+            0%, 100% { top: 18%; height: 28%; opacity: 0.45; }
+            50% { top: 52%; height: 32%; opacity: 0.92; }
         }
 
         .gloss-card {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(160deg, rgba(25, 31, 46, 0.76) 0%, rgba(12, 16, 26, 0.68) 100%);
+            background: linear-gradient(160deg, rgba(25, 31, 46, 0.78) 0%, rgba(12, 16, 26, 0.72) 100%);
             backdrop-filter: blur(26px) saturate(185%);
             -webkit-backdrop-filter: blur(26px) saturate(185%);
-            border: 1px solid rgba(251, 191, 36, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.22);
             box-shadow:
                 0 24px 54px -18px rgba(0, 0, 0, 0.85),
-                inset 0 1px 0 0 rgba(254, 243, 199, 0.24),
-                inset 0 0 32px rgba(245, 158, 11, 0.03);
+                inset 0 1px 0 0 rgba(254, 243, 199, 0.26),
+                inset 0 0 28px rgba(245, 158, 11, 0.04);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* Periodic Subtle Moving Gold Light Sweep */
-        .gloss-card::after {
-            content: "";
+        /* Moving Golden Border Glow Bars */
+        .gold-rim-top {
             position: absolute;
-            top: -50%;
-            left: 0;
-            width: 38%;
-            height: 200%;
-            background: linear-gradient(90deg, transparent 0%, rgba(253, 230, 138, 0.065) 50%, transparent 100%);
+            top: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #FDE68A 35%, #F59E0B 50%, #FDE68A 65%, transparent 100%);
+            box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.75);
             pointer-events: none;
-            animation: goldBeamSweep 9s ease-in-out infinite;
+            z-index: 2;
+            animation: goldTopEdgeSlide 6.5s ease-in-out infinite;
+        }
+        .gold-rim-bottom {
+            position: absolute;
+            bottom: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #F59E0B 40%, #FEF3C7 50%, #F59E0B 60%, transparent 100%);
+            box-shadow: 0 0 14px 2px rgba(245, 158, 11, 0.65);
+            pointer-events: none;
+            z-index: 2;
+            animation: goldBottomEdgeSlide 7.5s ease-in-out infinite;
+        }
+        .gold-rim-side {
+            position: absolute;
+            right: 0;
+            width: 2px;
+            background: linear-gradient(180deg, transparent 0%, #FDE68A 40%, #F59E0B 55%, transparent 100%);
+            box-shadow: 0 0 12px 2px rgba(251, 191, 36, 0.65);
+            pointer-events: none;
+            z-index: 2;
+            animation: goldSideEdgePulse 8s ease-in-out infinite;
         }
 
         /* Interactive Cursor-Tracked Gold Spotlight */
@@ -113,32 +136,28 @@
             transition: opacity 0.28s ease;
             background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.06) 45%, transparent 72%);
         }
-        .gloss-card:hover::before {
-            opacity: 1;
-        }
+        .gloss-card:hover::before { opacity: 1; }
         .gloss-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(251, 191, 36, 0.42);
+            border-color: rgba(251, 191, 36, 0.48);
             box-shadow:
                 0 28px 60px -16px rgba(0, 0, 0, 0.9),
-                0 0 34px -10px rgba(245, 158, 11, 0.26),
-                inset 0 1px 0 0 rgba(254, 243, 199, 0.36);
+                0 0 36px -8px rgba(245, 158, 11, 0.30),
+                inset 0 1px 0 0 rgba(254, 243, 199, 0.38);
         }
 
         /* Illuminated Gold CTA Button */
         .gold-btn {
             background: linear-gradient(135deg, #FEF3C7 0%, #FDBA74 48%, #F59E0B 100%);
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.85);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .gold-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 40px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 42px rgba(245, 158, 11, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
-        #detailDrawer {
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        #detailDrawer { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #07090E; }
@@ -157,7 +176,8 @@
 
     <!-- ==================== FLOATING GLASS PILL NAVIGATION ==================== -->
     <header class="sticky top-4 z-40 px-4 sm:px-6">
-        <div class="max-w-6xl mx-auto gloss-card rounded-full px-5 sm:px-7 h-15 py-3 flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto gloss-card rounded-full px-5 sm:px-7 py-3 flex items-center justify-between gap-4">
+            <span class="gold-rim-top"></span>
             <a href="#top" class="flex items-center gap-2 text-sm sm:text-base font-display font-bold tracking-tight shrink-0">
                 <span class="text-white">Vijay Badugu</span>
                 <span class="text-amber-300">Portfolio</span>
@@ -225,6 +245,7 @@
                         <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
                     </a>
                     <a href="#contact" class="gloss-card inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-100">
+                        <span class="gold-rim-top"></span>
                         <span>Direct Contact</span>
                     </a>
                 </div>
@@ -243,34 +264,38 @@
                 </div>
             </div>
 
-            <!-- Right 6 Columns: 2x2 Illuminated Telemetry Card -->
+            <!-- Right 6 Columns: 2x2 Illuminated Telemetry Card with Moving Gold Rim -->
             <div class="lg:col-span-6">
                 <div class="gloss-card rounded-3xl p-6 sm:p-8 space-y-6">
+                    <span class="gold-rim-top"></span>
+                    <span class="gold-rim-bottom"></span>
+                    <span class="gold-rim-side"></span>
+
                     <div class="flex items-center justify-between border-b border-white/10 pb-3.5 font-mono text-xs">
                         <span class="text-amber-300 font-bold tracking-wider uppercase">ENGINEERING TELEMETRY // 2022MEB1303</span>
                         <span class="text-slate-400">BATCH 2027</span>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-amber-300/40 transition-colors">
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-amber-300/50 transition-colors">
                             <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">HTLA Synthesis</span>
                             <span class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300 block">~1000°C</span>
                             <span class="text-xs text-slate-400 block">β-NiAl &amp; γ'-Ni₃Al Coatings</span>
                         </div>
 
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-emerald-400/40 transition-colors">
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-emerald-400/50 transition-colors">
                             <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">IoT Air Lattice</span>
                             <span class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-400 block">-40.97%</span>
                             <span class="text-xs text-slate-400 block">PM2.5 Field Reduction</span>
                         </div>
 
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-sky-400/40 transition-colors">
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-sky-400/50 transition-colors">
                             <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">Aviation UAV</span>
                             <span class="font-display text-2xl sm:text-3xl font-extrabold text-sky-300 block">DGCA</span>
                             <span class="text-xs text-slate-400 block">Drone Pilot Trainee</span>
                         </div>
 
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-amber-300/40 transition-colors">
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-amber-300/50 transition-colors">
                             <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">Ambassador</span>
                             <span class="font-display text-2xl sm:text-3xl font-extrabold text-amber-200 block">Samsung</span>
                             <span class="text-xs text-slate-400 block">Members Star (Dec 2026)</span>
@@ -298,6 +323,10 @@
 
             <!-- ==================== PROJECT 01: GUN BARREL DUPLEX COATINGS + 4.5s BALLISTIC THERMAL DEMO ==================== -->
             <article class="gloss-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <span class="gold-rim-top"></span>
+                <span class="gold-rim-bottom"></span>
+                <span class="gold-rim-side"></span>
+
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
@@ -317,9 +346,9 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left 7 Cols: Interactive 3D Shaded Cutaway + 4.5-Second Live Ballistic Firing Cycle -->
+                    <!-- Left 7 Cols: Cross-Browser 3D Shaded Cutaway + 4.5-Second Live Ballistic Firing Cycle -->
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="rounded-2xl bg-[#060911] border border-amber-400/25 p-4 space-y-3">
+                        <div class="rounded-2xl bg-[#060911] border border-amber-400/30 p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                                 <span class="text-amber-300 font-bold flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
@@ -336,20 +365,20 @@
                             </div>
 
                             <!-- 3D Cylindrical Cutaway Canvas -->
-                            <canvas id="barrelSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F]"></canvas>
+                            <canvas id="barrelSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F] block"></canvas>
 
                             <div class="grid grid-cols-3 gap-2.5 font-mono text-[11px]">
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
                                     <span class="text-[9px] text-slate-400 block">CYCLE STAGE</span>
-                                    <span id="barrelStageText" class="text-amber-300 font-bold">Propellant Flash (~1000°C)</span>
+                                    <span id="barrelStageText" class="text-amber-300 font-bold">01 // Firing Flash (~1000°C)</span>
                                 </div>
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
                                     <span class="text-[9px] text-slate-400 block">BARRIER RESPONSE</span>
-                                    <span id="barrelBarrierText" class="text-emerald-400 font-bold">α-Al₂O₃ + Ni Block</span>
+                                    <span id="barrelBarrierText" class="text-emerald-400 font-bold">α-Al₂O₃ + Ni Shield</span>
                                 </div>
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
                                     <span class="text-[9px] text-slate-400 block">SUBSTRATE CORE</span>
-                                    <span id="barrelCoreText" class="text-sky-300 font-bold">128.67 HV Preserved</span>
+                                    <span id="barrelCoreText" class="text-sky-300 font-bold">128.67 HV Intact</span>
                                 </div>
                             </div>
                         </div>
@@ -406,6 +435,9 @@
 
             <!-- ==================== PROJECT 02: IONIZATION AIR PURIFYING LATTICE + 4.5s AIRFLOW DEMO ==================== -->
             <article class="gloss-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <span class="gold-rim-top"></span>
+                <span class="gold-rim-bottom"></span>
+
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6">
                     <div class="space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
@@ -425,9 +457,9 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left 7 Cols: 3D Pine Jali Lattice + 4.5-Second Live Airflow & Electrostatic Capture Canvas -->
+                    <!-- Left 7 Cols: Cross-Browser 3D Pine Jali Lattice + 4.5-Second Live Airflow Canvas -->
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="rounded-2xl bg-[#060911] border border-sky-400/25 p-4 space-y-3">
+                        <div class="rounded-2xl bg-[#060911] border border-sky-400/30 p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                                 <span class="text-sky-300 font-bold flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -444,7 +476,7 @@
                             </div>
 
                             <!-- 3D Pine Jali + Airflow Particle Simulation Canvas -->
-                            <canvas id="airSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F]"></canvas>
+                            <canvas id="airSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F] block"></canvas>
 
                             <div class="grid grid-cols-3 gap-2.5 font-mono text-[11px]">
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
@@ -499,6 +531,7 @@
                 
                 <!-- PROJECT 03 -->
                 <article class="gloss-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <span class="gold-rim-top"></span>
                     <div class="space-y-4">
                         <div class="flex items-center justify-between font-mono text-xs">
                             <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-300/35 text-amber-200 font-bold">PROJECT 03 · POSTER</span>
@@ -519,6 +552,7 @@
 
                 <!-- PROJECT 04 -->
                 <article class="gloss-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <span class="gold-rim-top"></span>
                     <div class="space-y-4">
                         <div class="flex items-center justify-between font-mono text-xs">
                             <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-bold">PROJECT 04 · HS202</span>
@@ -539,6 +573,7 @@
 
                 <!-- PROJECT 05 -->
                 <article class="gloss-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <span class="gold-rim-top"></span>
                     <div class="space-y-4">
                         <div class="flex items-center justify-between font-mono text-xs">
                             <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 font-bold">PROJECT 05 · HS506</span>
@@ -571,6 +606,9 @@
             </div>
 
             <div class="gloss-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <span class="gold-rim-top"></span>
+                <span class="gold-rim-bottom"></span>
+
                 <div class="lg:col-span-7 space-y-4">
                     <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
                         <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 font-bold">CRIME THRILLER SCREENPLAY</span>
@@ -626,6 +664,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <div class="gloss-card rounded-2xl p-6 space-y-2">
+                    <span class="gold-rim-top"></span>
                     <span class="font-mono text-[11px] font-bold text-emerald-400">DEC 2026 – PRESENT · AMBASSADOR</span>
                     <h3 class="font-display font-bold text-lg text-white">Samsung Members Star</h3>
                     <p class="font-mono text-xs text-amber-300">Samsung India</p>
@@ -679,7 +718,8 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                <button type="button" onclick="openDrawer('cert', 'samsung')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5 border-amber-300/35">
+                <button type="button" onclick="openDrawer('cert', 'samsung')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5 border-amber-300/40">
+                    <span class="gold-rim-top"></span>
                     <div class="flex items-center justify-between font-mono text-xs">
                         <span class="text-emerald-400 font-bold">DEC 2026 · SELECTED</span>
                         <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
@@ -737,6 +777,9 @@
 
         <!-- ==================== SECTION 05: DIRECT CONTACT ==================== -->
         <section id="contact" class="scroll-mt-24 gloss-card rounded-3xl p-6 sm:p-10">
+            <span class="gold-rim-top"></span>
+            <span class="gold-rim-bottom"></span>
+
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-5 space-y-4">
                     <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-300">05 // DIRECT CONTACT</span>
@@ -821,7 +864,7 @@
         <span id="toastText">Copied to clipboard</span>
     </div>
 
-    <!-- ==================== LIVE 3D SIMULATIONS & INTERACTION SCRIPT ==================== -->
+    <!-- ==================== CROSS-BROWSER LIVE 3D SIMULATIONS & INTERACTION SCRIPT ==================== -->
     <script>
         if (window.lucide) lucide.createIcons();
 
@@ -840,11 +883,26 @@
             }
         }, { passive: true });
 
+        // Cross-Browser Rounded Rectangle Helper (Works in 100% of browsers)
+        function drawRoundedBox(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
         /* ============================================================================
            SIMULATION 1: 4.5-SECOND 3D GUN BARREL BALLISTIC FIRING & DUPLEX COATING DEMO
            ============================================================================ */
         const bCanvas = document.getElementById('barrelSimCanvas');
-        const bCtx = bCanvas.getContext('2d');
+        const bCtx = bCanvas ? bCanvas.getContext('2d') : null;
         let barrelDuplexCoated = true;
         let barrelCycleStart = performance.now();
         const BARREL_CYCLE_MS = 4500;
@@ -863,33 +921,28 @@
         }
 
         function drawBarrelSim(now) {
+            if (!bCtx) return;
             const elapsed = (now - barrelCycleStart) % BARREL_CYCLE_MS;
-            const p = elapsed / BARREL_CYCLE_MS; // 0.0 -> 1.0 over 4.5s
+            const p = elapsed / BARREL_CYCLE_MS;
 
             bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
 
-            // Subtle blueprint grid
+            // Blueprint grid
             bCtx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
             bCtx.lineWidth = 1;
             for (let gx = 0; gx < 660; gx += 22) { bCtx.beginPath(); bCtx.moveTo(gx, 0); bCtx.lineTo(gx, 270); bCtx.stroke(); }
             for (let gy = 0; gy < 270; gy += 22) { bCtx.beginPath(); bCtx.moveTo(0, gy); bCtx.lineTo(660, gy); bCtx.stroke(); }
 
-            // Calculate thermal pulse intensity (peaks during firing 0.15 -> 0.55)
             let heat = 0;
             if (p < 0.35) heat = Math.min(1, p / 0.25);
             else if (p < 0.75) heat = Math.max(0, 1 - (p - 0.35) / 0.4);
 
-            // Update telemetry labels dynamically
             const stageEl = document.getElementById('barrelStageText');
             const barrierEl = document.getElementById('barrelBarrierText');
             const coreEl = document.getElementById('barrelCoreText');
-            if (p < 0.32) {
-                stageEl.textContent = '01 // Firing Flash (~1000°C)';
-            } else if (p < 0.72) {
-                stageEl.textContent = '02 // Thermal Diffusion Check';
-            } else {
-                stageEl.textContent = '03 // Post-Shot Bore Recovery';
-            }
+            if (p < 0.32) stageEl.textContent = '01 // Firing Flash (~1000°C)';
+            else if (p < 0.72) stageEl.textContent = '02 // Thermal Diffusion Check';
+            else stageEl.textContent = '03 // Post-Shot Bore Recovery';
 
             if (barrelDuplexCoated) {
                 barrierEl.textContent = heat > 0.2 ? 'α-Al₂O₃ + Ni Shield Active' : 'β-NiAl / γ'-Ni₃Al Ready';
@@ -903,12 +956,12 @@
                 coreEl.className = 'text-rose-300 font-bold';
             }
 
-            // Draw 3D Cutaway Cylinder (Angled Isometric Perspective)
+            // 3D Cutaway Cylinder (Angled Isometric Perspective)
             bCtx.save();
-            bCtx.translate(310, 142);
-            bCtx.rotate(-0.34); // ~ -19.5 deg isometric tilt
+            bCtx.translate(315, 142);
+            bCtx.rotate(-0.34);
 
-            // 1. Outer Steel Substrate Sleeve (3D Shaded Cylinder)
+            // 1. Outer Steel Substrate Sleeve
             const steelGrad = bCtx.createLinearGradient(0, -54, 0, 54);
             steelGrad.addColorStop(0, '#64748B');
             steelGrad.addColorStop(0.35, '#1E293B');
@@ -917,13 +970,12 @@
             bCtx.fillStyle = steelGrad;
             bCtx.strokeStyle = '#38BDF8';
             bCtx.lineWidth = 1.4;
-            bCtx.beginPath();
-            bCtx.roundRect(-170, -52, 340, 104, 12);
+            drawRoundedBox(bCtx, -170, -52, 340, 104, 12);
             bCtx.fill();
             bCtx.stroke();
 
             if (barrelDuplexCoated) {
-                // 2. Watts-Bath Ni Interlayer (50-80 um Cyan Metallic Band)
+                // 2. Watts-Bath Ni Interlayer (50-80 um)
                 const niGrad = bCtx.createLinearGradient(0, -42, 0, 42);
                 niGrad.addColorStop(0, '#7DD3FC');
                 niGrad.addColorStop(0.5, '#0284C7');
@@ -935,7 +987,7 @@
                 bCtx.fillStyle = '#334155';
                 bCtx.fillRect(-105, -35, 225, 70);
 
-                // 4. Outer/Inner Beta-NiAl Gold Coating Shell (Glows warmly under heat)
+                // 4. Outer/Inner Beta-NiAl Gold Coating Shell
                 const goldGrad = bCtx.createLinearGradient(0, -31, 0, 31);
                 goldGrad.addColorStop(0, heat > 0.15 ? '#FEF08A' : '#FBBF24');
                 goldGrad.addColorStop(0.5, '#D97706');
@@ -953,7 +1005,7 @@
             bCtx.fillStyle = '#04060B';
             bCtx.fillRect(-172, -21, 344, 42);
 
-            // 3D Elliptical Front Muzzle Rim (Showing Wall Thickness)
+            // 3D Elliptical Front Muzzle Rim
             bCtx.fillStyle = '#1E293B';
             bCtx.strokeStyle = '#7DD3FC';
             bCtx.lineWidth = 1.6;
@@ -968,12 +1020,11 @@
             bCtx.fill();
             bCtx.stroke();
 
-            // 6. Animated Projectile & ~1000°C Propellant Gas Plume (0.0 -> 0.45)
+            // 6. Animated Projectile & ~1000°C Propellant Gas Plume
             if (p < 0.48) {
                 const projProgress = p / 0.48;
                 const px = 150 - projProgress * 350;
 
-                // Propellant hot gas trail inside bore
                 const flameGrad = bCtx.createLinearGradient(px, 0, Math.min(165, px + 140), 0);
                 flameGrad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
                 flameGrad.addColorStop(0.45, 'rgba(245, 158, 11, 0.75)');
@@ -981,7 +1032,6 @@
                 bCtx.fillStyle = flameGrad;
                 bCtx.fillRect(px, -18, Math.min(165 - px, 140), 36);
 
-                // Copper-jacketed projectile
                 bCtx.fillStyle = '#FDBA74';
                 bCtx.beginPath();
                 bCtx.moveTo(px - 18, 0);
@@ -993,7 +1043,6 @@
                 bCtx.fill();
             }
 
-            // If Uncoated Steel, show red thermal penetration & micro-cracks on inner bore wall
             if (!barrelDuplexCoated && heat > 0.1) {
                 bCtx.fillStyle = `rgba(244, 63, 94, ${0.55 * heat})`;
                 bCtx.fillRect(-150, -34, 300, 13);
@@ -1002,14 +1051,12 @@
 
             bCtx.restore();
 
-            // Crisp Callout Labels on Canvas
+            // Callout Labels
             bCtx.font = '700 11px "Inter", sans-serif';
             bCtx.fillStyle = '#FDE68A';
             bCtx.fillText(barrelDuplexCoated ? 'OUTER β-NiAl COATING (~1000°C)' : 'UNCOATED BORE WALL (EXPOSED)', 24, 28);
-
             bCtx.fillStyle = '#7DD3FC';
             bCtx.fillText('Ni INTERLAYER (50–80 μm)', 24, 46);
-
             bCtx.fillStyle = '#CBD5E1';
             bCtx.fillText('STEEL SUBSTRATE (128.67 HV 0.5)', 430, 252);
 
@@ -1021,22 +1068,22 @@
            SIMULATION 2: 4.5-SECOND 3D IONIZATION AIR LATTICE & PARTICLE CAPTURE DEMO
            ============================================================================ */
         const aCanvas = document.getElementById('airSimCanvas');
-        const aCtx = aCanvas.getContext('2d');
+        const aCtx = aCanvas ? aCanvas.getContext('2d') : null;
         let hvEnabled = true;
         let airParticles = [];
 
         function resetAirParticles() {
             airParticles = [];
-            for (let i = 0; i < 42; i++) {
+            for (let i = 0; i < 44; i++) {
                 airParticles.push({
                     x: Math.random() * 280,
-                    y: 35 + Math.random() * 200,
-                    vx: 1.7 + Math.random() * 1.1,
+                    y: 38 + Math.random() * 194,
+                    vx: 1.8 + Math.random() * 1.1,
                     vy: (Math.random() - 0.5) * 0.35,
-                    r: 2.2 + Math.random() * 2.2,
+                    r: 2.3 + Math.random() * 2.1,
                     trapped: false,
                     cleaned: false,
-                    captureTargetY: 55 + Math.random() * 160
+                    trapAlpha: 1.0
                 });
             }
         }
@@ -1055,32 +1102,29 @@
         }
 
         function drawAirSim(now) {
+            if (!aCtx) return;
             aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
 
-            // Background Grid
             aCtx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
             aCtx.lineWidth = 1;
             for (let gx = 0; gx < 660; gx += 22) { aCtx.beginPath(); aCtx.moveTo(gx, 0); aCtx.lineTo(gx, 270); aCtx.stroke(); }
 
-            // Zone Labels
             aCtx.font = '700 10px "JetBrains Mono", monospace';
             aCtx.fillStyle = '#FDBA74';
             aCtx.fillText('EXTERIOR POLLUTED AIR (PM2.5 / PM10)', 24, 24);
             aCtx.fillStyle = hvEnabled ? '#34D399' : '#FDA4AF';
             aCtx.fillText(hvEnabled ? 'INTERIOR CLEAN AIRFLOW (-40.97% PM2.5)' : 'INTERIOR UNFILTERED AIRFLOW', 395, 24);
 
-            // 3D Isometric Pine Wood Jali Frame (Center X = 325)
+            // 3D Pine Wood Jali Frame
             const jx = 305;
-            // Wood Frame Outer 3D Box
             aCtx.fillStyle = '#78350F';
             aCtx.strokeStyle = '#FBBF24';
             aCtx.lineWidth = 1.6;
-            aCtx.beginPath();
-            aCtx.roundRect(jx, 36, 44, 198, 6);
+            drawRoundedBox(aCtx, jx, 36, 44, 198, 6);
             aCtx.fill();
             aCtx.stroke();
 
-            // 30-Degree Inclined Pine Wood Slats inside Jali
+            // 30-Degree Inclined Pine Wood Slats
             aCtx.strokeStyle = '#F59E0B';
             aCtx.lineWidth = 2.2;
             for (let sy = 52; sy <= 216; sy += 18) {
@@ -1110,37 +1154,31 @@
                     p.x += p.vx;
                     p.y += p.vy;
 
-                    // When crossing the 7-10 kV Ionization Jali Lattice (jx to jx+44)
                     if (p.x >= jx && p.x <= jx + 44 && !p.cleaned) {
                         if (hvEnabled && Math.random() < 0.085) {
-                            // Electrostatic capture onto collector mesh!
                             p.trapped = true;
                             p.x = jx + 18 + Math.random() * 10;
                             p.trapAlpha = 1.0;
                         } else {
                             p.cleaned = true;
-                            p.vy = -0.25; // Slight upward deflection from 30-deg louvers
+                            p.vy = -0.25;
                         }
                     }
 
-                    // Draw particle / clean air streak
                     if (p.cleaned && hvEnabled) {
-                        // Crisp emerald-cyan clean airflow streamline
-                        aCtx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
-                        aCtx.lineWidth = 1.8;
+                        aCtx.strokeStyle = 'rgba(52, 211, 153, 0.76)';
+                        aCtx.lineWidth = 1.9;
                         aCtx.beginPath();
-                        aCtx.moveTo(p.x - 14, p.y + 3);
+                        aCtx.moveTo(p.x - 15, p.y + 3);
                         aCtx.lineTo(p.x, p.y);
                         aCtx.stroke();
                     } else {
-                        // Amber-grey particulate matter dot
-                        aCtx.fillStyle = p.cleaned ? 'rgba(251, 113, 133, 0.75)' : 'rgba(253, 186, 116, 0.85)';
+                        aCtx.fillStyle = p.cleaned ? 'rgba(251, 113, 133, 0.78)' : 'rgba(253, 186, 116, 0.88)';
                         aCtx.beginPath();
                         aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                         aCtx.fill();
                     }
 
-                    // Respawn on left intake when exiting right
                     if (p.x > 650) {
                         p.x = -10;
                         p.y = 38 + Math.random() * 194;
@@ -1148,7 +1186,6 @@
                         p.cleaned = false;
                     }
                 } else {
-                    // Spark & fade on collector mesh, then respawn at intake
                     aCtx.fillStyle = `rgba(56, 189, 248, ${p.trapAlpha})`;
                     aCtx.beginPath();
                     aCtx.arc(p.x, p.y, p.r + 1.4, 0, Math.PI * 2);

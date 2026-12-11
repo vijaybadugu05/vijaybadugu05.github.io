@@ -20,9 +20,9 @@
                     },
                     colors: {
                         obsidian: {
-                            bg: '#07090E',
-                            surface: '#0D111A',
-                            card: '#121724',
+                            bg: '#06080D',
+                            surface: '#0C1019',
+                            card: '#111623',
                             gold: '#F59E0B',
                             amber: '#FBBF24',
                             peach: '#FDBA74',
@@ -36,14 +36,13 @@
     </script>
     <style>
         body {
-            background-color: #07090E;
+            background-color: #06080D;
             background-image:
-                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
             background-size: 56px 56px;
         }
 
-        /* Ambient Drifting Gold Light Orbs */
         @keyframes goldDriftOne {
             0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.42; }
             33% { transform: translate(65px, 40px) scale(1.08); opacity: 0.56; }
@@ -56,51 +55,49 @@
         .gold-orb-1 { animation: goldDriftOne 18s ease-in-out infinite; }
         .gold-orb-2 { animation: goldDriftTwo 22s ease-in-out infinite; }
 
-        /* Hero Gradient Typography with Generous Descender Clearance */
         .hero-gold-text {
             background: linear-gradient(105deg, #FEF3C7 0%, #FDE68A 28%, #FDBA74 64%, #F59E0B 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            line-height: 1.24;
-            padding-bottom: 0.14em;
+            line-height: 1.26;
+            padding-bottom: 0.16em;
         }
 
         /* Moving Golden Edge Rim Highlights */
         @keyframes goldTopEdgeSlide {
-            0%, 100% { left: 10%; width: 34%; opacity: 0.55; }
-            50% { left: 56%; width: 36%; opacity: 0.98; }
+            0%, 100% { left: 8%; width: 34%; opacity: 0.55; }
+            50% { left: 58%; width: 34%; opacity: 1; }
         }
         @keyframes goldBottomEdgeSlide {
-            0%, 100% { right: 12%; width: 30%; opacity: 0.45; }
-            50% { right: 55%; width: 34%; opacity: 0.88; }
+            0%, 100% { right: 10%; width: 32%; opacity: 0.45; }
+            50% { right: 56%; width: 34%; opacity: 0.9; }
         }
         @keyframes goldSideEdgePulse {
-            0%, 100% { top: 18%; height: 28%; opacity: 0.45; }
-            50% { top: 52%; height: 32%; opacity: 0.92; }
+            0%, 100% { top: 16%; height: 28%; opacity: 0.45; }
+            50% { top: 54%; height: 32%; opacity: 0.95; }
         }
 
         .gloss-card {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(160deg, rgba(25, 31, 46, 0.78) 0%, rgba(12, 16, 26, 0.72) 100%);
+            background: linear-gradient(160deg, rgba(24, 30, 45, 0.80) 0%, rgba(11, 15, 24, 0.76) 100%);
             backdrop-filter: blur(26px) saturate(185%);
             -webkit-backdrop-filter: blur(26px) saturate(185%);
-            border: 1px solid rgba(251, 191, 36, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.24);
             box-shadow:
-                0 24px 54px -18px rgba(0, 0, 0, 0.85),
+                0 24px 54px -18px rgba(0, 0, 0, 0.88),
                 inset 0 1px 0 0 rgba(254, 243, 199, 0.26),
                 inset 0 0 28px rgba(245, 158, 11, 0.04);
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* Moving Golden Border Glow Bars */
         .gold-rim-top {
             position: absolute;
             top: 0;
             height: 2px;
             background: linear-gradient(90deg, transparent 0%, #FDE68A 35%, #F59E0B 50%, #FDE68A 65%, transparent 100%);
-            box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.75);
+            box-shadow: 0 0 14px 2px rgba(251, 191, 36, 0.78);
             pointer-events: none;
             z-index: 2;
             animation: goldTopEdgeSlide 6.5s ease-in-out infinite;
@@ -110,7 +107,7 @@
             bottom: 0;
             height: 2px;
             background: linear-gradient(90deg, transparent 0%, #F59E0B 40%, #FEF3C7 50%, #F59E0B 60%, transparent 100%);
-            box-shadow: 0 0 14px 2px rgba(245, 158, 11, 0.65);
+            box-shadow: 0 0 14px 2px rgba(245, 158, 11, 0.68);
             pointer-events: none;
             z-index: 2;
             animation: goldBottomEdgeSlide 7.5s ease-in-out infinite;
@@ -120,13 +117,12 @@
             right: 0;
             width: 2px;
             background: linear-gradient(180deg, transparent 0%, #FDE68A 40%, #F59E0B 55%, transparent 100%);
-            box-shadow: 0 0 12px 2px rgba(251, 191, 36, 0.65);
+            box-shadow: 0 0 12px 2px rgba(251, 191, 36, 0.68);
             pointer-events: none;
             z-index: 2;
             animation: goldSideEdgePulse 8s ease-in-out infinite;
         }
 
-        /* Interactive Cursor-Tracked Gold Spotlight */
         .gloss-card::before {
             content: "";
             position: absolute;
@@ -139,14 +135,13 @@
         .gloss-card:hover::before { opacity: 1; }
         .gloss-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(251, 191, 36, 0.48);
+            border-color: rgba(251, 191, 36, 0.50);
             box-shadow:
-                0 28px 60px -16px rgba(0, 0, 0, 0.9),
-                0 0 36px -8px rgba(245, 158, 11, 0.30),
+                0 28px 60px -16px rgba(0, 0, 0, 0.92),
+                0 0 38px -8px rgba(245, 158, 11, 0.32),
                 inset 0 1px 0 0 rgba(254, 243, 199, 0.38);
         }
 
-        /* Illuminated Gold CTA Button */
         .gold-btn {
             background: linear-gradient(135deg, #FEF3C7 0%, #FDBA74 48%, #F59E0B 100%);
             box-shadow: 0 0 30px rgba(245, 158, 11, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -160,7 +155,7 @@
         #detailDrawer { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #07090E; }
+        ::-webkit-scrollbar-track { background: #06080D; }
         ::-webkit-scrollbar-thumb { background: #293246; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #FBBF24; }
     </style>
@@ -217,8 +212,8 @@
         <!-- ==================== HERO SECTION (GENEROUS BREATHING ROOM, NO PHOTO) ==================== -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
-            <!-- Left 6 Columns: Improved Vertical Spacing Around Name & Title -->
-            <div class="lg:col-span-6 space-y-7">
+            <!-- Left 6 Columns: Spacious Vertical Rhythm Around Name & Title -->
+            <div class="lg:col-span-6 space-y-8">
                 <div>
                     <span class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-300/30 font-mono text-xs text-amber-200">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -226,11 +221,11 @@
                     </span>
                 </div>
 
-                <div class="space-y-3">
+                <div class="space-y-3.5">
                     <h1 class="font-display text-5xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight hero-gold-text">
                         Vijay Badugu
                     </h1>
-                    <p class="text-lg sm:text-xl text-slate-200 font-medium tracking-tight pt-1">
+                    <p class="text-lg sm:text-xl text-slate-200 font-medium tracking-tight">
                         Mechanical Engineer · IIT Ropar Class of 2027 (<span class="font-mono text-base text-amber-300">2022MEB1303</span>)
                     </p>
                 </div>
@@ -239,7 +234,7 @@
                     Focused on high-temperature duplex Ni/&beta;-NiAl gun barrel surface treatments, 7–10 kV electrostatic IoT air purification lattices, heavy industrial manufacturing workflows at BHEL, and bilingual crime-thriller screenwriting.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-4 pt-2">
+                <div class="flex flex-wrap items-center gap-4 pt-1">
                     <a href="#projects" class="gold-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-slate-950 font-display text-sm font-bold">
                         <span>Explore All 5 Projects</span>
                         <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
@@ -312,7 +307,7 @@
         </section>
 
         <!-- ==================== SECTION 01: 5 SEPARATE ENGINEERING & RESEARCH PROJECTS ==================== -->
-        <section id="projects" class="scroll-mt-24 space-y-12">
+        <section id="projects" class="scroll-mt-24 space-y-14">
             <div class="border-b border-white/10 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div>
                     <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-300">01 // ENGINEERING &amp; RESEARCH ARCHIVE</span>
@@ -321,7 +316,7 @@
                 <span class="font-mono text-xs text-slate-400">Interactive 3D Simulations &amp; Technical Specifications</span>
             </div>
 
-            <!-- ==================== PROJECT 01: GUN BARREL DUPLEX COATINGS + 4.5s BALLISTIC THERMAL DEMO ==================== -->
+            <!-- ==================== PROJECT 01: GUN BARREL DUPLEX COATINGS + 3D CUTAWAY SIMULATION ==================== -->
             <article class="gloss-card rounded-3xl p-6 sm:p-10 space-y-8">
                 <span class="gold-rim-top"></span>
                 <span class="gold-rim-bottom"></span>
@@ -346,26 +341,25 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left 7 Cols: Cross-Browser 3D Shaded Cutaway + 4.5-Second Live Ballistic Firing Cycle -->
+                    <!-- Left 7 Cols: 3D Stepped Cylindrical Cutaway & 5s Live Firing Cycle -->
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="rounded-2xl bg-[#060911] border border-amber-400/30 p-4 space-y-3">
+                        <div class="rounded-2xl bg-[#05080F] border border-amber-400/30 p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                                 <span class="text-amber-300 font-bold flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                                    LIVE 4.5s BALLISTIC THERMAL SIMULATION
+                                    3D DUPLEX CUTAWAY · LIVE 5s THERMAL SIMULATION
                                 </span>
                                 <div class="flex items-center gap-2">
                                     <button type="button" id="barrelModeBtn" class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-300/50 text-amber-200 text-[11px] font-bold cursor-pointer">
                                         Mode: Duplex Ni/β-NiAl
                                     </button>
                                     <button type="button" id="barrelReplayBtn" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold cursor-pointer">
-                                        Replay 4.5s
+                                        Replay 5s
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- 3D Cylindrical Cutaway Canvas -->
-                            <canvas id="barrelSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F] block"></canvas>
+                            <canvas id="barrelSimCanvas" width="700" height="330" class="w-full h-auto rounded-xl border border-white/10 bg-[#04070D] block"></canvas>
 
                             <div class="grid grid-cols-3 gap-2.5 font-mono text-[11px]">
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
@@ -380,29 +374,6 @@
                                     <span class="text-[9px] text-slate-400 block">SUBSTRATE CORE</span>
                                     <span id="barrelCoreText" class="text-sky-300 font-bold">128.67 HV Intact</span>
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Bottom Microhardness & XRD Phase Profile Curves -->
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="rounded-2xl bg-[#060911] border border-white/10 p-3.5">
-                                <div class="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
-                                    <span>Vickers Microhardness</span>
-                                    <span class="text-sky-300 font-bold">128.67 HV 0.5</span>
-                                </div>
-                                <svg viewBox="0 0 220 52" class="w-full h-12">
-                                    <polyline points="10,40 52,26 95,30 138,14 178,16 210,15" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
-                                    <circle cx="10" cy="40" r="3" fill="#38BDF8"/><circle cx="52" cy="26" r="3" fill="#38BDF8"/><circle cx="95" cy="30" r="3" fill="#38BDF8"/><circle cx="138" cy="14" r="3" fill="#38BDF8"/><circle cx="178" cy="16" r="3" fill="#38BDF8"/><circle cx="210" cy="15" r="3" fill="#38BDF8"/>
-                                </svg>
-                            </div>
-                            <div class="rounded-2xl bg-[#060911] border border-white/10 p-3.5">
-                                <div class="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
-                                    <span>XRD Phase Profile</span>
-                                    <span class="text-amber-300 font-bold">β-NiAl &amp; γ'-Ni₃Al</span>
-                                </div>
-                                <svg viewBox="0 0 220 52" class="w-full h-12">
-                                    <polyline points="6,44 44,44 52,24 58,44 82,44 90,10 96,44 138,44 146,28 154,44 182,44 188,20 194,44 214,44" fill="none" stroke="#FBBF24" stroke-width="2"/>
-                                </svg>
                             </div>
                         </div>
                     </div>
@@ -433,7 +404,7 @@
                 </div>
             </article>
 
-            <!-- ==================== PROJECT 02: IONIZATION AIR PURIFYING LATTICE + 4.5s AIRFLOW DEMO ==================== -->
+            <!-- ==================== PROJECT 02: IONIZATION AIR PURIFYING LATTICE + 3D HARDWARE SIMULATION ==================== -->
             <article class="gloss-card rounded-3xl p-6 sm:p-10 space-y-8">
                 <span class="gold-rim-top"></span>
                 <span class="gold-rim-bottom"></span>
@@ -457,26 +428,25 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                    <!-- Left 7 Cols: Cross-Browser 3D Pine Jali Lattice + 4.5-Second Live Airflow Canvas -->
+                    <!-- Left 7 Cols: 3D Isometric Pine Wood Jali + Lightning Corona + Flyback + ESP8266 Simulation -->
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="rounded-2xl bg-[#060911] border border-sky-400/30 p-4 space-y-3">
+                        <div class="rounded-2xl bg-[#05080F] border border-sky-400/30 p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
                                 <span class="text-sky-300 font-bold flex items-center gap-2">
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                    LIVE 4.5s AIRFLOW &amp; IONIZATION CAPTURE DEMO
+                                    3D HARDWARE TEST · LIVE CORONA &amp; AIRFLOW SIMULATION
                                 </span>
                                 <div class="flex items-center gap-2">
                                     <button type="button" id="hvPowerBtn" class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold cursor-pointer">
                                         HV 8.5 kV: ON
                                     </button>
                                     <button type="button" id="airReplayBtn" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold cursor-pointer">
-                                        Replay 4.5s
+                                        Replay 5s
                                     </button>
                                 </div>
                             </div>
 
-                            <!-- 3D Pine Jali + Airflow Particle Simulation Canvas -->
-                            <canvas id="airSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F] block"></canvas>
+                            <canvas id="airSimCanvas" width="700" height="350" class="w-full h-auto rounded-xl border border-white/10 bg-[#04070D] block"></canvas>
 
                             <div class="grid grid-cols-3 gap-2.5 font-mono text-[11px]">
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
@@ -484,11 +454,11 @@
                                     <span class="text-amber-300 font-bold">95.4 µg/m³ PM2.5</span>
                                 </div>
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                                    <span class="text-[9px] text-slate-400 block">CORONA MESH</span>
-                                    <span id="hvStatusText" class="text-sky-300 font-bold">7–10 kV Ionizing</span>
+                                    <span class="text-[9px] text-slate-400 block">CORONA IONIZATION</span>
+                                    <span id="hvStatusText" class="text-sky-300 font-bold">8.5 kV DC Active</span>
                                 </div>
                                 <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-                                    <span class="text-[9px] text-slate-400 block">INTERIOR OUTPUT</span>
+                                    <span class="text-[9px] text-slate-400 block">PURIFIED OUTPUT</span>
                                     <span id="interiorPmText" class="text-emerald-400 font-bold">56.3 µg/m³ (-40.97%)</span>
                                 </div>
                             </div>
@@ -864,7 +834,7 @@
         <span id="toastText">Copied to clipboard</span>
     </div>
 
-    <!-- ==================== EVENT-DELEGATED INTERACTION & 3D SIMULATIONS ==================== -->
+    <!-- ==================== ZERO-ERROR 3D SIMULATIONS & DRAWER SCRIPT ==================== -->
     <script>
         (function () {
             if (window.lucide) {
@@ -872,7 +842,7 @@
             }
 
             /* ------------------------------------------------------------------------
-               1. GLOBAL EVENT DELEGATION (Works reliably on Mobile Touch & Desktop)
+               1. DRAWER & EVENT DELEGATION
                ------------------------------------------------------------------------ */
             const drawerBackdrop = document.getElementById("drawerBackdrop");
             const detailDrawer = document.getElementById("detailDrawer");
@@ -885,95 +855,95 @@
                     cp302: {
                         tag: "PROJECT 01 · CP302 & CP303 CAPSTONE",
                         title: "Life Enhancement of Gun Barrel Using Surface Treatment Techniques",
-                        html: `
-                            <div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-300/25 font-mono text-xs space-y-1">
-                                <div><strong class="text-amber-300">Supervisors:</strong> Dr. Harpreet Singh (ME) &amp; Dr. Pratik K. Ray (MME), IIT Ropar</div>
-                                <div><strong class="text-amber-300">Team:</strong> Vijay Badugu, Sugali Akash Naik, Sahil Bharadwaj, Aman Tadavi</div>
-                            </div>
-                            <ul class="list-disc pl-5 space-y-2">
-                                <li><strong>Phase I — Watts-Bath Ni Electroplating (CP302):</strong> Mild steel baseline hardness measured at 128.67 HV 0.5; optimized low-voltage deposition (1 V, 0.016 A, ~0.051 mg/min) for 50–80 μm diffusion barriers.</li>
-                                <li><strong>Phase II — Pack Cementation Aluminizing (CP303):</strong> HTLA aluminizing at ~1000 °C (4–6 hrs, 15/81/4 wt.% Al/Al₂O₃/NH₄Cl) on rectangular and hollow cylindrical coupons.</li>
-                                <li><strong>XRD Confirmation:</strong> Verified protective β-NiAl and γ'-Ni₃Al intermetallic formation with superior uniformity on curved cylindrical bore geometries.</li>
-                            </ul>
-                        `
+                        html: [
+                            '<div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-300/25 font-mono text-xs space-y-1">',
+                            '<div><strong class="text-amber-300">Supervisors:</strong> Dr. Harpreet Singh (ME) &amp; Dr. Pratik K. Ray (MME), IIT Ropar</div>',
+                            '<div><strong class="text-amber-300">Team:</strong> Vijay Badugu, Sugali Akash Naik, Sahil Bharadwaj, Aman Tadavi</div>',
+                            '</div>',
+                            '<ul class="list-disc pl-5 space-y-2">',
+                            '<li><strong>Phase I — Watts-Bath Ni Electroplating (CP302):</strong> Mild steel baseline hardness measured at 128.67 HV 0.5; optimized low-voltage deposition (1 V, 0.016 A, ~0.051 mg/min) for 50–80 μm diffusion barriers.</li>',
+                            '<li><strong>Phase II — Pack Cementation Aluminizing (CP303):</strong> HTLA aluminizing at ~1000 °C (4–6 hrs, 15/81/4 wt.% Al/Al₂O₃/NH₄Cl) on rectangular and hollow cylindrical coupons.</li>',
+                            '<li><strong>XRD Confirmation:</strong> Verified protective β-NiAl and γ\'-Ni₃Al intermetallic formation with superior uniformity on curved cylindrical bore geometries.</li>',
+                            '</ul>'
+                        ].join("")
                     },
                     cp301: {
                         tag: "PROJECT 02 · CP301 DESIGN PROJECT",
                         title: "Ionization-Assisted Air Purifying Lattice",
-                        html: `
-                            <div class="p-4 rounded-2xl bg-white/[0.04] border border-sky-400/25 font-mono text-xs space-y-1">
-                                <div><strong class="text-sky-400">Authors:</strong> Vijay Badugu (2022MEB1303) &amp; Aman Tadavi (2022MEB1355)</div>
-                                <div><strong class="text-sky-400">Supervisor:</strong> Dr. Prabir Sarkar, Mechanical Engineering, IIT Ropar</div>
-                            </div>
-                            <p>60×120 cm seasoned pine wood <em>jali</em> window frame (30° inclined slats, stainless steel mesh) energized by a 7–10 kV DC Flyback transformer and logged across a 30-day NH-205 field trial via dual Arduino + ESP8266 stations.</p>
-                            <ul class="list-disc pl-5 space-y-1.5 font-mono text-xs">
-                                <li>PM2.5: -40.97% (95.4 → 56.3 µg/m³, p &lt; 0.0001)</li>
-                                <li>PM10: -39.50% | H₂S: -38.50% | CO: -30.45% | NO₂: -16.90%</li>
-                            </ul>
-                        `
+                        html: [
+                            '<div class="p-4 rounded-2xl bg-white/[0.04] border border-sky-400/25 font-mono text-xs space-y-1">',
+                            '<div><strong class="text-sky-400">Authors:</strong> Vijay Badugu (2022MEB1303) &amp; Aman Tadavi (2022MEB1355)</div>',
+                            '<div><strong class="text-sky-400">Supervisor:</strong> Dr. Prabir Sarkar, Mechanical Engineering, IIT Ropar</div>',
+                            '</div>',
+                            '<p>60×120 cm seasoned pine wood <em>jali</em> window frame (30° inclined slats, stainless steel mesh) energized by a 7–10 kV DC Flyback transformer and logged across a 30-day NH-205 field trial via dual Arduino + ESP8266 stations.</p>',
+                            '<ul class="list-disc pl-5 space-y-1.5 font-mono text-xs">',
+                            '<li>PM2.5: -40.97% (95.4 → 56.3 µg/m³, p &lt; 0.0001)</li>',
+                            '<li>PM10: -39.50% | H₂S: -38.50% | CO: -30.45% | NO₂: -16.90%</li>',
+                            '</ul>'
+                        ].join("")
                     },
                     barrel: {
                         tag: "PROJECT 03 · RESEARCH POSTER (NOV 2025)",
                         title: "Gun Barrel Ballistic Stress & Bore Treatment",
-                        html: `
-                            <div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-300/25 font-mono text-xs space-y-1">
-                                <div><strong class="text-amber-300">Advisors:</strong> Dr. Harpreet Singh &amp; Dr. Pratik K. Ray, IIT Ropar</div>
-                                <div><strong class="text-amber-300">Co-Authors:</strong> Haripriya &amp; Shirisha</div>
-                            </div>
-                            <p>Modeled thick-walled Lamé hoop stresses (<strong>200–400 MPa</strong>) in AISI 4140/4150 steel barrels under chamber pressures and benchmarked bore life extension via duplex Ni/β-NiAl coatings against hard chrome plating and gas nitriding.</p>
-                        `
+                        html: [
+                            '<div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-300/25 font-mono text-xs space-y-1">',
+                            '<div><strong class="text-amber-300">Advisors:</strong> Dr. Harpreet Singh &amp; Dr. Pratik K. Ray, IIT Ropar</div>',
+                            '<div><strong class="text-amber-300">Co-Authors:</strong> Haripriya &amp; Shirisha</div>',
+                            '</div>',
+                            '<p>Modeled thick-walled Lamé hoop stresses (<strong>200–400 MPa</strong>) in AISI 4140/4150 steel barrels under chamber pressures and benchmarked bore life extension via duplex Ni/β-NiAl coatings against hard chrome plating and gas nitriding.</p>'
+                        ].join("")
                     },
                     hs202: {
                         tag: "PROJECT 04 · HS202 ENVIRONMENTAL STUDY",
                         title: "Soil Pollution Due to Heavy Metal Wastage",
-                        html: `
-                            <div class="p-4 rounded-2xl bg-white/[0.04] border border-emerald-400/25 font-mono text-xs space-y-1">
-                                <div><strong class="text-emerald-400">Group 21:</strong> Badugu Vijay, Kota Lohith, Juhi Banoth, Mudu Narendra Nayak</div>
-                                <div><strong class="text-emerald-400">Dataset:</strong> n = 76 Agricultural &amp; Environmental Survey Respondents</div>
-                            </div>
-                            <p>Examined Pb, Cd, Hg, and As accumulation across Indian agricultural soils from industrial effluents and e-waste. Survey findings highlighted <strong>68.4% nutrient depletion</strong> and <strong>64.5% soil structural disruption</strong>, proposing hyperaccumulator phytoremediation and biochar immobilization.</p>
-                        `
+                        html: [
+                            '<div class="p-4 rounded-2xl bg-white/[0.04] border border-emerald-400/25 font-mono text-xs space-y-1">',
+                            '<div><strong class="text-emerald-400">Group 21:</strong> Badugu Vijay, Kota Lohith, Juhi Banoth, Mudu Narendra Nayak</div>',
+                            '<div><strong class="text-emerald-400">Dataset:</strong> n = 76 Agricultural &amp; Environmental Survey Respondents</div>',
+                            '</div>',
+                            '<p>Examined Pb, Cd, Hg, and As accumulation across Indian agricultural soils from industrial effluents and e-waste. Survey findings highlighted <strong>68.4% nutrient depletion</strong> and <strong>64.5% soil structural disruption</strong>, proposing hyperaccumulator phytoremediation and biochar immobilization.</p>'
+                        ].join("")
                     },
                     hs506: {
                         tag: "PROJECT 05 · HS506 COGNITIVE LINGUISTICS",
                         title: "Neurological & Emotional Mechanisms of Profanity",
-                        html: `
-                            <div class="p-4 rounded-2xl bg-white/[0.04] border border-sky-400/25 font-mono text-xs space-y-1">
-                                <div><strong class="text-sky-300">Course:</strong> HS506 Brain &amp; Language · IIT Ropar (March 2026)</div>
-                            </div>
-                            <p>Empirical survey and cognitive-linguistic study contrasting left-hemisphere cortical language networks with subcortical limbic-basal ganglia emotional pathways, demonstrating stronger autonomic and emotional resonance in native L1 (Telugu) versus L2 (English).</p>
-                        `
+                        html: [
+                            '<div class="p-4 rounded-2xl bg-white/[0.04] border border-sky-400/25 font-mono text-xs space-y-1">',
+                            '<div><strong class="text-sky-300">Course:</strong> HS506 Brain &amp; Language · IIT Ropar (March 2026)</div>',
+                            '</div>',
+                            '<p>Empirical survey and cognitive-linguistic study contrasting left-hemisphere cortical language networks with subcortical limbic-basal ganglia emotional pathways, demonstrating stronger autonomic and emotional resonance in native L1 (Telugu) versus L2 (English).</p>'
+                        ].join("")
                     },
                     screenplay: {
                         tag: "CREATIVITY & STORYTELLING · OCT 2026",
                         title: "Vijayawada Crime-Thriller Screenplay",
-                        html: `
-                            <div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-300/25 font-mono text-xs space-y-1">
-                                <div><strong class="text-amber-300">Format:</strong> 15-Page Novel-Style Screenplay</div>
-                                <div><strong class="text-amber-300">Language:</strong> Bilingual Telugu-English ("Tenglish")</div>
-                            </div>
-                            <p>Set along the Krishna River, Prakasam Barrage, and urban corridors of Vijayawada, blending crisp English visual scene direction with natural, unpolished Telugu-English dialogue.</p>
-                        `
+                        html: [
+                            '<div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-300/25 font-mono text-xs space-y-1">',
+                            '<div><strong class="text-amber-300">Format:</strong> 15-Page Novel-Style Screenplay</div>',
+                            '<div><strong class="text-amber-300">Language:</strong> Bilingual Telugu-English ("Tenglish")</div>',
+                            '</div>',
+                            '<p>Set along the Krishna River, Prakasam Barrage, and urban corridors of Vijayawada, blending crisp English visual scene direction with natural, unpolished Telugu-English dialogue.</p>'
+                        ].join("")
                     }
                 },
                 cert: {
                     samsung: {
                         tag: "DEC 2026 · OFFICIAL SELECTION",
                         title: "Samsung Members Star",
-                        html: `
-                            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 font-mono text-xs space-y-1">
-                                <div><strong class="text-emerald-400">Status:</strong> Officially Selected as Samsung Members Star</div>
-                                <div><strong class="text-emerald-400">Issuer:</strong> Samsung India (Team Samsung Members)</div>
-                                <div><strong class="text-emerald-400">Date:</strong> December 9, 2026</div>
-                            </div>
-                            <p>Selected by Samsung India as an official Samsung Members Star in recognition of community leadership, consumer technology insights, and digital content creation.</p>
-                        `
+                        html: [
+                            '<div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 font-mono text-xs space-y-1">',
+                            '<div><strong class="text-emerald-400">Status:</strong> Officially Selected as Samsung Members Star</div>',
+                            '<div><strong class="text-emerald-400">Issuer:</strong> Samsung India (Team Samsung Members)</div>',
+                            '<div><strong class="text-emerald-400">Date:</strong> December 9, 2026</div>',
+                            '</div>',
+                            '<p>Selected by Samsung India as an official Samsung Members Star in recognition of community leadership, consumer technology insights, and digital content creation.</p>'
+                        ].join("")
                     },
-                    dgca: { tag: "AVIATION // UAV", title: "DGCA Certified Drone Pilot Training", html: `<p>Completed DGCA-compliant UAV ground school and multi-rotor flight training conducted by FlyQVision in association with IIT Bombay.</p>` },
-                    googleai: { tag: "AI CAPSTONE", title: "Google AI Agents Intensive", html: `<p>Completed the 5-day Google &amp; Kaggle intensive program covering autonomous LLM agents, tool use, memory, and capstone deployment.</p>` },
-                    jarurat: { tag: "CERT-945CB75A", title: "Public Relations Internship (190 Hours)", html: `<p>Awarded by Jarurat Care Foundation for completing 190 hours driving GI Cancer outreach and digital PR campaigns.</p>` },
-                    mygov: { tag: "GOVT OF INDIA", title: 'Consumer Awareness ("Jago Grahak Jago")', html: `<p>Issued by the Department of Consumer Affairs, Government of India &amp; MyGov.</p>` },
-                    isp55: { tag: "07/01/2026", title: "ISP 55 First Trainings Contest Webinar", html: `<p>Awarded by Internshala Student Partner Team for campus ambassador participation.</p>` }
+                    dgca: { tag: "AVIATION // UAV", title: "DGCA Certified Drone Pilot Training", html: "<p>Completed DGCA-compliant UAV ground school and multi-rotor flight training conducted by FlyQVision in association with IIT Bombay.</p>" },
+                    googleai: { tag: "AI CAPSTONE", title: "Google AI Agents Intensive", html: "<p>Completed the 5-day Google &amp; Kaggle intensive program covering autonomous LLM agents, tool use, memory, and capstone deployment.</p>" },
+                    jarurat: { tag: "CERT-945CB75A", title: "Public Relations Internship (190 Hours)", html: "<p>Awarded by Jarurat Care Foundation for completing 190 hours driving GI Cancer outreach and digital PR campaigns.</p>" },
+                    mygov: { tag: "GOVT OF INDIA", title: 'Consumer Awareness ("Jago Grahak Jago")', html: "<p>Issued by the Department of Consumer Affairs, Government of India &amp; MyGov.</p>" },
+                    isp55: { tag: "07/01/2026", title: "ISP 55 First Trainings Contest Webinar", html: "<p>Awarded by Internshala Student Partner Team for campus ambassador participation.</p>" }
                 }
             };
 
@@ -984,19 +954,18 @@
                 drawerTitle.textContent = item.title;
                 drawerBody.innerHTML = item.html;
                 drawerBackdrop.classList.remove("hidden");
-                requestAnimationFrame(() => {
+                requestAnimationFrame(function () {
                     detailDrawer.classList.remove("translate-x-full");
                 });
             }
 
             function closeDrawer() {
                 detailDrawer.classList.add("translate-x-full");
-                setTimeout(() => {
+                setTimeout(function () {
                     drawerBackdrop.classList.add("hidden");
                 }, 300);
             }
 
-            // Single delegated click listener for ALL Inspect buttons, Badges, Copy buttons & Drawer close
             document.addEventListener("click", function (e) {
                 const trigger = e.target.closest(".drawer-trigger");
                 if (trigger) {
@@ -1004,12 +973,10 @@
                     openDrawer(trigger.getAttribute("data-drawer-type"), trigger.getAttribute("data-drawer-key"));
                     return;
                 }
-
                 if (e.target.closest("#drawerCloseTopBtn") || e.target.closest("#drawerCloseBottomBtn") || e.target === drawerBackdrop) {
                     closeDrawer();
                     return;
                 }
-
                 const copyBtn = e.target.closest(".copy-email-btn");
                 if (copyBtn) {
                     const email = copyBtn.getAttribute("data-copy-email");
@@ -1025,10 +992,9 @@
                     const toast = document.getElementById("toast");
                     document.getElementById("toastText").textContent = "Copied: " + email;
                     toast.classList.remove("opacity-0", "translate-y-2");
-                    setTimeout(() => toast.classList.add("opacity-0", "translate-y-2"), 2200);
+                    setTimeout(function () { toast.classList.add("opacity-0", "translate-y-2"); }, 2200);
                     return;
                 }
-
                 if (e.target.closest("#mobileMenuBtn")) {
                     document.getElementById("mobileMenu").classList.toggle("hidden");
                     return;
@@ -1042,17 +1008,15 @@
                 if (e.key === "Escape") closeDrawer();
             });
 
-            // Cursor-Tracked Specular Gold Spotlight
             window.addEventListener("mousemove", function (e) {
                 const card = e.target && e.target.closest ? e.target.closest(".gloss-card") : null;
                 if (card) {
                     const r = card.getBoundingClientRect();
-                    card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-                    card.style.setProperty("--my", `${e.clientY - r.top}px`);
+                    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+                    card.style.setProperty("--my", (e.clientY - r.top) + "px");
                 }
             }, { passive: true });
 
-            // Contact Form Submission
             const contactForm = document.getElementById("contactDispatchForm");
             if (contactForm) {
                 contactForm.addEventListener("submit", function (e) {
@@ -1062,18 +1026,19 @@
                     const sub = document.getElementById("messageSubject").value.trim();
                     const b = document.getElementById("messageBody").value.trim();
                     document.getElementById("dispatchFeedback").textContent = "Opening draft for " + r + "...";
-                    window.location.href = `mailto:${encodeURIComponent(r)}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(`Hello Vijay,\n\n${b}\n\nBest regards,\n${s}`)}`;
+                    const mailBody = "Hello Vijay,\n\n" + b + "\n\nBest regards,\n" + s;
+                    window.location.href = "mailto:" + encodeURIComponent(r) + "?subject=" + encodeURIComponent(sub) + "&body=" + encodeURIComponent(mailBody);
                 });
             }
 
             /* ------------------------------------------------------------------------
-               2. SIMULATION 1: 4.5-SECOND 3D GUN BARREL BALLISTIC FIRING & COATING DEMO
+               2. SIMULATION 1: 3D STEPPED GUN BARREL CUTAWAY & 5s FIRING SIMULATION
                ------------------------------------------------------------------------ */
             const bCanvas = document.getElementById("barrelSimCanvas");
             const bCtx = bCanvas ? bCanvas.getContext("2d") : null;
             let barrelDuplexCoated = true;
             let barrelCycleStart = performance.now();
-            const BARREL_CYCLE_MS = 4500;
+            const BARREL_CYCLE_MS = 5000;
 
             const barrelModeBtn = document.getElementById("barrelModeBtn");
             const barrelReplayBtn = document.getElementById("barrelReplayBtn");
@@ -1088,9 +1053,7 @@
                 });
             }
             if (barrelReplayBtn) {
-                barrelReplayBtn.addEventListener("click", function () {
-                    barrelCycleStart = performance.now();
-                });
+                barrelReplayBtn.addEventListener("click", function () { barrelCycleStart = performance.now(); });
             }
 
             function drawBarrelSim(now) {
@@ -1100,11 +1063,11 @@
 
                 bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
 
-                // Blueprint grid
-                bCtx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+                // Subtle blueprint grid
+                bCtx.strokeStyle = "rgba(56, 189, 248, 0.05)";
                 bCtx.lineWidth = 1;
-                for (let gx = 0; gx < 660; gx += 22) { bCtx.beginPath(); bCtx.moveTo(gx, 0); bCtx.lineTo(gx, 270); bCtx.stroke(); }
-                for (let gy = 0; gy < 270; gy += 22) { bCtx.beginPath(); bCtx.moveTo(0, gy); bCtx.lineTo(660, gy); bCtx.stroke(); }
+                for (let gx = 0; gx < 700; gx += 25) { bCtx.beginPath(); bCtx.moveTo(gx, 0); bCtx.lineTo(gx, 330); bCtx.stroke(); }
+                for (let gy = 0; gy < 330; gy += 25) { bCtx.beginPath(); bCtx.moveTo(0, gy); bCtx.lineTo(700, gy); bCtx.stroke(); }
 
                 let heat = 0;
                 if (p < 0.35) heat = Math.min(1, p / 0.25);
@@ -1129,115 +1092,153 @@
                     coreEl.className = "text-rose-300 font-bold";
                 }
 
-                // 3D Cutaway Cylinder (Angled Isometric Perspective)
+                // 3D Isometric Stepped Barrel Assembly
                 bCtx.save();
-                bCtx.translate(315, 142);
-                bCtx.rotate(-0.34);
+                bCtx.translate(345, 168);
+                bCtx.rotate(-0.36);
 
-                // 1. Outer Steel Substrate Sleeve
-                const steelGrad = bCtx.createLinearGradient(0, -54, 0, 54);
-                steelGrad.addColorStop(0, "#64748B");
-                steelGrad.addColorStop(0.35, "#1E293B");
-                steelGrad.addColorStop(0.75, "#0F172A");
-                steelGrad.addColorStop(1, "#334155");
-                bCtx.fillStyle = steelGrad;
+                // Rear Breech Collar (3D Metallic Cylinder)
+                const breechGrad = bCtx.createLinearGradient(0, -64, 0, 64);
+                breechGrad.addColorStop(0, "#64748B");
+                breechGrad.addColorStop(0.3, "#1E293B");
+                breechGrad.addColorStop(0.75, "#0B111E");
+                breechGrad.addColorStop(1, "#334155");
+                bCtx.fillStyle = breechGrad;
                 bCtx.strokeStyle = "#38BDF8";
                 bCtx.lineWidth = 1.4;
-                bCtx.fillRect(-170, -52, 340, 104);
-                bCtx.strokeRect(-170, -52, 340, 104);
+                bCtx.fillRect(105, -62, 95, 124);
+                bCtx.strokeRect(105, -62, 95, 124);
+                bCtx.beginPath();
+                bCtx.ellipse(200, 0, 16, 62, 0, 0, Math.PI * 2);
+                bCtx.fill();
+                bCtx.stroke();
 
                 if (barrelDuplexCoated) {
-                    // 2. Watts-Bath Ni Interlayer (50-80 um)
-                    const niGrad = bCtx.createLinearGradient(0, -42, 0, 42);
-                    niGrad.addColorStop(0, "#7DD3FC");
-                    niGrad.addColorStop(0.5, "#0284C7");
-                    niGrad.addColorStop(1, "#0369A1");
-                    bCtx.fillStyle = niGrad;
-                    bCtx.fillRect(-135, -41, 275, 82);
-
-                    // 3. Gamma-Prime Ni3Al Sublayer
-                    bCtx.fillStyle = "#334155";
-                    bCtx.fillRect(-105, -35, 225, 70);
-
-                    // 4. Outer/Inner Beta-NiAl Gold Coating Shell
-                    const goldGrad = bCtx.createLinearGradient(0, -31, 0, 31);
+                    // Outer Beta-NiAl Gold Coating Shell
+                    const goldGrad = bCtx.createLinearGradient(0, -52, 0, 52);
                     goldGrad.addColorStop(0, heat > 0.15 ? "#FEF08A" : "#FBBF24");
-                    goldGrad.addColorStop(0.5, "#D97706");
-                    goldGrad.addColorStop(1, "#92400E");
+                    goldGrad.addColorStop(0.45, "#D97706");
+                    goldGrad.addColorStop(0.85, "#78350F");
+                    goldGrad.addColorStop(1, "#B45309");
                     bCtx.fillStyle = goldGrad;
                     if (heat > 0.15) {
-                        bCtx.shadowColor = "rgba(251, 191, 36, 0.85)";
-                        bCtx.shadowBlur = 18 * heat;
+                        bCtx.shadowColor = "rgba(251, 191, 36, 0.9)";
+                        bCtx.shadowBlur = 22 * heat;
                     }
-                    bCtx.fillRect(-75, -30, 175, 60);
+                    bCtx.fillRect(-35, -52, 145, 104);
+                    bCtx.strokeStyle = "#FDE68A";
+                    bCtx.strokeRect(-35, -52, 145, 104);
                     bCtx.shadowBlur = 0;
+
+                    // Watts-Bath Ni Interlayer Step (50-80 um Cyan Band)
+                    const niGrad = bCtx.createLinearGradient(0, -45, 0, 45);
+                    niGrad.addColorStop(0, "#7DD3FC");
+                    niGrad.addColorStop(0.5, "#0284C7");
+                    niGrad.addColorStop(1, "#0C4A6E");
+                    bCtx.fillStyle = niGrad;
+                    bCtx.fillRect(-75, -45, 45, 90);
+                    bCtx.strokeStyle = "#7DD3FC";
+                    bCtx.strokeRect(-75, -45, 45, 90);
+
+                    // Gamma-Prime Ni3Al Sublayer Step
+                    bCtx.fillStyle = "#334155";
+                    bCtx.fillRect(-105, -39, 34, 78);
+                    bCtx.strokeStyle = "#94A3B8";
+                    bCtx.strokeRect(-105, -39, 34, 78);
                 }
 
-                // 5. Inner Hollow Bore Channel
-                bCtx.fillStyle = "#04060B";
-                bCtx.fillRect(-172, -21, 344, 42);
+                // Inner Steel Substrate Core Tube
+                const coreGrad = bCtx.createLinearGradient(0, -33, 0, 33);
+                coreGrad.addColorStop(0, "#94A3B8");
+                coreGrad.addColorStop(0.4, "#334155");
+                coreGrad.addColorStop(0.85, "#0F172A");
+                coreGrad.addColorStop(1, "#475569");
+                bCtx.fillStyle = coreGrad;
+                bCtx.strokeStyle = "#38BDF8";
+                bCtx.fillRect(-195, -33, 100, 66);
+                bCtx.strokeRect(-195, -33, 100, 66);
 
-                // 3D Elliptical Front Muzzle Rim
+                // 3D Elliptical Muzzle Face Showing Bore Wall Thickness
                 bCtx.fillStyle = "#1E293B";
-                bCtx.strokeStyle = "#7DD3FC";
-                bCtx.lineWidth = 1.6;
                 bCtx.beginPath();
-                bCtx.ellipse(-170, 0, 14, 52, 0, 0, Math.PI * 2);
+                bCtx.ellipse(-195, 0, 12, 33, 0, 0, Math.PI * 2);
                 bCtx.fill();
                 bCtx.stroke();
 
-                bCtx.fillStyle = "#030508";
+                // Hollow Bore Interior
+                bCtx.fillStyle = "#030509";
                 bCtx.beginPath();
-                bCtx.ellipse(-170, 0, 7, 21, 0, 0, Math.PI * 2);
+                bCtx.ellipse(-195, 0, 6, 18, 0, 0, Math.PI * 2);
                 bCtx.fill();
                 bCtx.stroke();
 
-                // 6. Animated Projectile & ~1000°C Propellant Gas Plume
+                // Animated Projectile & ~1000°C Propellant Flash
                 if (p < 0.48) {
                     const projProgress = p / 0.48;
-                    const px = 150 - projProgress * 350;
+                    const px = 170 - projProgress * 410;
 
-                    const flameGrad = bCtx.createLinearGradient(px, 0, Math.min(165, px + 140), 0);
-                    flameGrad.addColorStop(0, "rgba(254, 240, 138, 0.95)");
-                    flameGrad.addColorStop(0.45, "rgba(245, 158, 11, 0.75)");
+                    const flameGrad = bCtx.createLinearGradient(px, 0, Math.min(185, px + 150), 0);
+                    flameGrad.addColorStop(0, "rgba(254, 240, 138, 0.98)");
+                    flameGrad.addColorStop(0.45, "rgba(245, 158, 11, 0.78)");
                     flameGrad.addColorStop(1, "rgba(239, 68, 68, 0)");
                     bCtx.fillStyle = flameGrad;
-                    bCtx.fillRect(px, -18, Math.min(165 - px, 140), 36);
+                    bCtx.fillRect(px, -15, Math.min(185 - px, 150), 30);
 
                     bCtx.fillStyle = "#FDBA74";
                     bCtx.beginPath();
-                    bCtx.moveTo(px - 18, 0);
-                    bCtx.lineTo(px - 4, -11);
-                    bCtx.lineTo(px + 14, -11);
-                    bCtx.lineTo(px + 14, 11);
-                    bCtx.lineTo(px - 4, 11);
+                    bCtx.moveTo(px - 20, 0);
+                    bCtx.lineTo(px - 5, -10);
+                    bCtx.lineTo(px + 14, -10);
+                    bCtx.lineTo(px + 14, 10);
+                    bCtx.lineTo(px - 5, 10);
                     bCtx.closePath();
                     bCtx.fill();
                 }
 
                 if (!barrelDuplexCoated && heat > 0.1) {
-                    bCtx.fillStyle = `rgba(244, 63, 94, ${0.55 * heat})`;
-                    bCtx.fillRect(-150, -34, 300, 13);
-                    bCtx.fillRect(-150, 21, 300, 13);
+                    bCtx.fillStyle = "rgba(244, 63, 94, " + (0.65 * heat) + ")";
+                    bCtx.fillRect(-190, -32, 360, 12);
+                    bCtx.fillRect(-190, 20, 360, 12);
                 }
 
                 bCtx.restore();
 
-                // Callout Labels
+                // Crisp Engineering Leader Lines & Callout Labels
                 bCtx.font = '700 11px "Inter", sans-serif';
-                bCtx.fillStyle = "#FDE68A";
-                bCtx.fillText(barrelDuplexCoated ? "OUTER β-NiAl COATING (~1000°C)" : "UNCOATED BORE WALL (EXPOSED)", 24, 28);
+                bCtx.strokeStyle = "#FBBF24";
+                bCtx.lineWidth = 1.3;
+                bCtx.beginPath();
+                bCtx.moveTo(310, 115);
+                bCtx.lineTo(280, 44);
+                bCtx.lineTo(235, 44);
+                bCtx.stroke();
+                bCtx.fillStyle = "#F8FAFC";
+                bCtx.fillText(barrelDuplexCoated ? "OUTER β-NiAl COATING (~1000°C)" : "UNCOATED BORE WALL (EXPOSED)", 24, 48);
+
+                bCtx.strokeStyle = "#38BDF8";
+                bCtx.beginPath();
+                bCtx.moveTo(265, 145);
+                bCtx.lineTo(230, 88);
+                bCtx.lineTo(195, 88);
+                bCtx.stroke();
                 bCtx.fillStyle = "#7DD3FC";
-                bCtx.fillText("Ni INTERLAYER (50–80 μm)", 24, 46);
-                bCtx.fillStyle = "#CBD5E1";
-                bCtx.fillText("STEEL SUBSTRATE (128.67 HV 0.5)", 430, 252);
+                bCtx.fillText("γ'-Ni₃Al + Ni (50–80 μm)", 24, 92);
+
+                bCtx.beginPath();
+                bCtx.moveTo(210, 222);
+                bCtx.lineTo(245, 290);
+                bCtx.lineTo(285, 290);
+                bCtx.stroke();
+                bCtx.fillStyle = "#E2E8F0";
+                bCtx.fillText("STEEL SUBSTRATE (128.67 HV 0.5)", 292, 294);
 
                 requestAnimationFrame(drawBarrelSim);
             }
             requestAnimationFrame(drawBarrelSim);
 
             /* ------------------------------------------------------------------------
-               3. SIMULATION 2: 4.5-SECOND 3D IONIZATION AIR LATTICE & PARTICLE CAPTURE
+               3. SIMULATION 2: 3D ISOMETRIC IONIZATION AIR LATTICE, CORONA ARCS,
+                  FLYBACK TRANSFORMER & ESP8266 HARDWARE SIMULATION
                ------------------------------------------------------------------------ */
             const aCanvas = document.getElementById("airSimCanvas");
             const aCtx = aCanvas ? aCanvas.getContext("2d") : null;
@@ -1246,13 +1247,13 @@
 
             function resetAirParticles() {
                 airParticles = [];
-                for (let i = 0; i < 44; i++) {
+                for (let i = 0; i < 46; i++) {
                     airParticles.push({
-                        x: Math.random() * 280,
-                        y: 38 + Math.random() * 194,
-                        vx: 1.8 + Math.random() * 1.1,
-                        vy: (Math.random() - 0.5) * 0.35,
-                        r: 2.3 + Math.random() * 2.1,
+                        x: 20 + Math.random() * 240,
+                        y: 75 + Math.random() * 195,
+                        vx: 1.85 + Math.random() * 1.1,
+                        vy: -0.22 + (Math.random() - 0.5) * 0.3,
+                        r: 2.3 + Math.random() * 2.2,
                         trapped: false,
                         cleaned: false,
                         trapAlpha: 1.0
@@ -1270,7 +1271,7 @@
                     hvPowerBtn.className = hvEnabled
                         ? "px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold cursor-pointer"
                         : "px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] font-bold cursor-pointer";
-                    document.getElementById("hvStatusText").textContent = hvEnabled ? "7–10 kV Ionizing" : "HV Disabled (Bypass)";
+                    document.getElementById("hvStatusText").textContent = hvEnabled ? "8.5 kV DC Active" : "HV Disabled (Bypass)";
                     document.getElementById("interiorPmText").textContent = hvEnabled ? "56.3 µg/m³ (-40.97%)" : "91.8 µg/m³ (Unfiltered)";
                     document.getElementById("interiorPmText").className = hvEnabled ? "text-emerald-400 font-bold" : "text-rose-400 font-bold";
                 });
@@ -1283,100 +1284,212 @@
                 if (!aCtx) return;
                 aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
 
+                // Subtle grid
                 aCtx.strokeStyle = "rgba(56, 189, 248, 0.05)";
                 aCtx.lineWidth = 1;
-                for (let gx = 0; gx < 660; gx += 22) { aCtx.beginPath(); aCtx.moveTo(gx, 0); aCtx.lineTo(gx, 270); aCtx.stroke(); }
+                for (let gx = 0; gx < 700; gx += 25) { aCtx.beginPath(); aCtx.moveTo(gx, 0); aCtx.lineTo(gx, 350); aCtx.stroke(); }
 
-                aCtx.font = '700 10px "JetBrains Mono", monospace';
-                aCtx.fillStyle = "#FDBA74";
-                aCtx.fillText("EXTERIOR POLLUTED AIR (PM2.5 / PM10)", 24, 24);
-                aCtx.fillStyle = hvEnabled ? "#34D399" : "#FDA4AF";
-                aCtx.fillText(hvEnabled ? "INTERIOR CLEAN AIRFLOW (-40.97% PM2.5)" : "INTERIOR UNFILTERED AIRFLOW", 395, 24);
+                // 3D Isometric Seasoned Pine Wood Jali Frame
+                // Coordinates forming an angled 3D perspective window frame
+                const fx = 265, fy = 78, fw = 128, fh = 195, skewY = -36, depth = 24;
 
-                // 3D Pine Wood Jali Frame
-                const jx = 305;
+                // Wood Frame Side Depth (3D thickness)
                 aCtx.fillStyle = "#78350F";
-                aCtx.strokeStyle = "#FBBF24";
-                aCtx.lineWidth = 1.6;
-                aCtx.fillRect(jx, 36, 44, 198);
-                aCtx.strokeRect(jx, 36, 44, 198);
-
-                // 30-Degree Inclined Pine Wood Slats
                 aCtx.strokeStyle = "#F59E0B";
-                aCtx.lineWidth = 2.2;
-                for (let sy = 52; sy <= 216; sy += 18) {
+                aCtx.lineWidth = 1.4;
+                aCtx.beginPath();
+                aCtx.moveTo(fx, fy);
+                aCtx.lineTo(fx + depth, fy - 8);
+                aCtx.lineTo(fx + depth, fy + fh - 8);
+                aCtx.lineTo(fx, fy + fh);
+                aCtx.closePath();
+                aCtx.fill();
+                aCtx.stroke();
+
+                // Top 3D Wood Beam
+                aCtx.fillStyle = "#B45309";
+                aCtx.beginPath();
+                aCtx.moveTo(fx, fy);
+                aCtx.lineTo(fx + fw, fy + skewY);
+                aCtx.lineTo(fx + fw + depth, fy + skewY - 8);
+                aCtx.lineTo(fx + depth, fy - 8);
+                aCtx.closePath();
+                aCtx.fill();
+                aCtx.stroke();
+
+                // Inner Recessed Aperture Background
+                aCtx.fillStyle = "#070C16";
+                aCtx.beginPath();
+                aCtx.moveTo(fx + depth, fy + 10);
+                aCtx.lineTo(fx + fw + 6, fy + skewY + 14);
+                aCtx.lineTo(fx + fw + 6, fy + fh + skewY - 12);
+                aCtx.lineTo(fx + depth, fy + fh - 12);
+                aCtx.closePath();
+                aCtx.fill();
+                aCtx.strokeStyle = "#D97706";
+                aCtx.stroke();
+
+                // Stainless Steel Criss-Cross Collector Mesh inside Aperture
+                aCtx.strokeStyle = hvEnabled ? "rgba(125, 211, 252, 0.45)" : "rgba(148, 163, 184, 0.25)";
+                aCtx.lineWidth = 1;
+                for (let i = 1; i <= 9; i++) {
+                    const t = i / 10;
+                    const mx = fx + depth + t * (fw - 18);
+                    const myTop = fy + 10 + t * (skewY + 4);
+                    const myBot = fy + fh - 12 + t * skewY;
                     aCtx.beginPath();
-                    aCtx.moveTo(jx + 5, sy + 7);
-                    aCtx.lineTo(jx + 39, sy - 5);
+                    aCtx.moveTo(mx, myTop);
+                    aCtx.lineTo(mx, myBot);
+                    aCtx.stroke();
+                }
+                for (let j = 1; j <= 10; j++) {
+                    const s = j / 11;
+                    const ly = fy + 12 + s * (fh - 24);
+                    aCtx.beginPath();
+                    aCtx.moveTo(fx + depth, ly);
+                    aCtx.lineTo(fx + fw + 6, ly + skewY);
                     aCtx.stroke();
                 }
 
-                // Energized Stainless Steel Collector Mesh Glow
+                // Live Jagged Cyan/Violet Electrostatic Corona Arcs on Mesh when HV is ON
                 if (hvEnabled) {
-                    const pulse = 0.45 + 0.35 * Math.sin(now * 0.008);
-                    aCtx.strokeStyle = `rgba(56, 189, 248, ${pulse})`;
-                    aCtx.lineWidth = 2.5;
+                    aCtx.save();
+                    aCtx.strokeStyle = "#7DD3FC";
                     aCtx.shadowColor = "#38BDF8";
                     aCtx.shadowBlur = 16;
-                    aCtx.beginPath();
-                    aCtx.moveTo(jx + 22, 40);
-                    aCtx.lineTo(jx + 22, 230);
-                    aCtx.stroke();
-                    aCtx.shadowBlur = 0;
+                    aCtx.lineWidth = 2;
+
+                    for (let arc = 0; arc < 3; arc++) {
+                        const phase = now * 0.015 + arc * 2.1;
+                        let ax = fx + depth + 16 + arc * 32;
+                        let ay = fy + 24;
+                        aCtx.beginPath();
+                        aCtx.moveTo(ax, ay);
+                        for (let step = 1; step <= 6; step++) {
+                            const jitter = Math.sin(phase + step * 3.7) * 9;
+                            ax += jitter * 0.7;
+                            ay += 24;
+                            aCtx.lineTo(ax, ay);
+                        }
+                        aCtx.stroke();
+                    }
+                    aCtx.restore();
                 }
 
-                // Update & Render Airflow / Particulate Stream
+                // 3D 7–10 kV DC Flyback Transformer & Arduino/ESP8266 Module (Bottom Right)
+                const tx = 485, ty = 225;
+                // Wiring from Jali Frame to Flyback Transformer
+                aCtx.strokeStyle = hvEnabled ? "#38BDF8" : "#64748B";
+                aCtx.lineWidth = 1.6;
+                aCtx.beginPath();
+                aCtx.moveTo(fx + fw + 6, fy + fh + skewY - 26);
+                aCtx.quadraticCurveTo(445, 235, tx, ty + 14);
+                aCtx.stroke();
+
+                aCtx.strokeStyle = "#F59E0B";
+                aCtx.beginPath();
+                aCtx.moveTo(fx + fw + 6, fy + fh + skewY - 14);
+                aCtx.quadraticCurveTo(442, 248, tx, ty + 26);
+                aCtx.stroke();
+
+                // Flyback Transformer Block
+                aCtx.fillStyle = "#1E293B";
+                aCtx.strokeStyle = "#FBBF24";
+                aCtx.lineWidth = 1.4;
+                aCtx.fillRect(tx, ty, 52, 42);
+                aCtx.strokeRect(tx, ty, 52, 42);
+                // Copper Winding Coil Detail
+                aCtx.fillStyle = "#B45309";
+                aCtx.fillRect(tx + 32, ty + 8, 16, 26);
+
+                // Arduino + ESP8266 Sensor Board beside Transformer
+                aCtx.fillStyle = "#0F172A";
+                aCtx.strokeStyle = "#38BDF8";
+                aCtx.fillRect(tx - 65, ty + 48, 72, 26);
+                aCtx.strokeRect(tx - 65, ty + 48, 72, 26);
+                aCtx.fillStyle = hvEnabled ? "#10B981" : "#64748B";
+                aCtx.beginPath();
+                aCtx.arc(tx - 54, ty + 61, 3, 0, Math.PI * 2);
+                aCtx.fill();
+
+                // Update & Render Polluted Intake -> Ionization Capture -> Clean Cyan Output Arrows
+                const meshPlaneX = fx + fw * 0.55;
                 for (let p of airParticles) {
                     if (!p.trapped) {
                         p.x += p.vx;
                         p.y += p.vy;
 
-                        if (p.x >= jx && p.x <= jx + 44 && !p.cleaned) {
-                            if (hvEnabled && Math.random() < 0.085) {
+                        if (p.x >= meshPlaneX - 18 && p.x <= meshPlaneX + 18 && !p.cleaned) {
+                            if (hvEnabled && Math.random() < 0.09) {
                                 p.trapped = true;
-                                p.x = jx + 18 + Math.random() * 10;
+                                p.x = meshPlaneX + (Math.random() - 0.5) * 16;
                                 p.trapAlpha = 1.0;
                             } else {
                                 p.cleaned = true;
-                                p.vy = -0.25;
+                                p.vy = -0.32;
                             }
                         }
 
                         if (p.cleaned && hvEnabled) {
-                            aCtx.strokeStyle = "rgba(52, 211, 153, 0.76)";
-                            aCtx.lineWidth = 1.9;
+                            // Glowing Cyan Purified Airflow Streamline
+                            aCtx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+                            aCtx.lineWidth = 2.2;
                             aCtx.beginPath();
-                            aCtx.moveTo(p.x - 15, p.y + 3);
+                            aCtx.moveTo(p.x - 18, p.y + 4);
                             aCtx.lineTo(p.x, p.y);
                             aCtx.stroke();
                         } else {
-                            aCtx.fillStyle = p.cleaned ? "rgba(251, 113, 133, 0.78)" : "rgba(253, 186, 116, 0.88)";
+                            // Dusty Amber Particulate Dot
+                            aCtx.fillStyle = p.cleaned ? "rgba(251, 113, 133, 0.8)" : "rgba(253, 186, 116, 0.9)";
                             aCtx.beginPath();
                             aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                             aCtx.fill();
                         }
 
-                        if (p.x > 650) {
-                            p.x = -10;
-                            p.y = 38 + Math.random() * 194;
-                            p.vy = (Math.random() - 0.5) * 0.35;
+                        if (p.x > 670 || p.y < 30) {
+                            p.x = 15;
+                            p.y = 85 + Math.random() * 185;
+                            p.vy = -0.22 + (Math.random() - 0.5) * 0.3;
                             p.cleaned = false;
                         }
                     } else {
-                        aCtx.fillStyle = `rgba(56, 189, 248, ${p.trapAlpha})`;
+                        // Blue Corona Spark Capture on Mesh
+                        aCtx.fillStyle = "rgba(125, 211, 252, " + p.trapAlpha + ")";
                         aCtx.beginPath();
-                        aCtx.arc(p.x, p.y, p.r + 1.4, 0, Math.PI * 2);
+                        aCtx.arc(p.x, p.y, p.r + 1.8, 0, Math.PI * 2);
                         aCtx.fill();
                         p.trapAlpha -= 0.035;
                         if (p.trapAlpha <= 0) {
                             p.trapped = false;
                             p.cleaned = false;
-                            p.x = -10;
-                            p.y = 38 + Math.random() * 194;
-                            p.vy = (Math.random() - 0.5) * 0.35;
+                            p.x = 15;
+                            p.y = 85 + Math.random() * 185;
+                            p.vy = -0.22 + (Math.random() - 0.5) * 0.3;
                         }
                     }
                 }
+
+                // Technical Hardware Callout Labels (Matching Reference Graphic)
+                aCtx.font = '700 10.5px "Inter", sans-serif';
+                aCtx.fillStyle = "#F8FAFC";
+                aCtx.fillText("Seasoned Pine Wood Jali Frame", 125, 36);
+                aCtx.strokeStyle = "#94A3B8";
+                aCtx.lineWidth = 1;
+                aCtx.beginPath(); aCtx.moveTo(285, 34); aCtx.lineTo(315, 62); aCtx.stroke();
+
+                aCtx.fillStyle = "#7DD3FC";
+                aCtx.fillText("Electrostatic Ionizing Corona", 35, 112);
+
+                aCtx.fillStyle = "#FDBA74";
+                aCtx.fillText("EXTERIOR AIR // 95.4 µg/m³", 24, 168);
+
+                aCtx.fillStyle = hvEnabled ? "#34D399" : "#FDA4AF";
+                aCtx.fillText(hvEnabled ? "PURIFIED OUTPUT // 56.3 µg/m³ (-40.97%)" : "UNFILTERED OUTPUT // 91.8 µg/m³", 448, 108);
+
+                aCtx.fillStyle = "#FDE68A";
+                aCtx.fillText("7–10 kV DC Flyback", 545, 245);
+                aCtx.fillStyle = "#7DD3FC";
+                aCtx.fillText("Arduino + ESP8266", 498, 314);
 
                 requestAnimationFrame(drawAirSim);
             }

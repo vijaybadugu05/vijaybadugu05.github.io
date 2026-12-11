@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vijay Badugu Portfolio — Mechanical Engineer · IIT Ropar</title>
+    <title>Vijay Badugu — Mechanical Engineer &amp; Creator | IIT Ropar</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -20,12 +20,12 @@
                     },
                     colors: {
                         obsidian: {
-                            bg: '#080A0F',
-                            surface: '#0F131C',
-                            card: '#141925',
+                            bg: '#07090E',
+                            surface: '#0D111A',
+                            card: '#121724',
                             gold: '#F59E0B',
+                            amber: '#FBBF24',
                             peach: '#FDBA74',
-                            coral: '#FB7185',
                             cyan: '#38BDF8',
                             emerald: '#10B981'
                         }
@@ -35,109 +35,105 @@
         }
     </script>
     <style>
-        /* Deep Obsidian & Subtle Blueprint Grid Ambient Canvas */
         body {
-            background-color: #080A0F;
+            background-color: #07090E;
             background-image:
-                radial-gradient(circle at 18% 12%, rgba(251, 146, 60, 0.11), transparent 38%),
-                radial-gradient(circle at 84% 18%, rgba(56, 189, 248, 0.09), transparent 40%),
-                radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06), transparent 45%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 56px 56px;
         }
 
-        /* Warm Peach-Coral-Gold Hero Gradient Text */
-        .hero-gradient-text {
-            background: linear-gradient(100deg, #FDE68A 0%, #FDBA74 42%, #FB7185 100%);
+        /* Ambient Drifting Gold Light Orbs */
+        @keyframes goldDriftOne {
+            0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.42; }
+            33% { transform: translate(65px, 40px) scale(1.08); opacity: 0.56; }
+            66% { transform: translate(-40px, 75px) scale(0.95); opacity: 0.36; }
+        }
+        @keyframes goldDriftTwo {
+            0%, 100% { transform: translate(0px, 0px) scale(1); opacity: 0.34; }
+            50% { transform: translate(-80px, -55px) scale(1.12); opacity: 0.50; }
+        }
+        .gold-orb-1 {
+            animation: goldDriftOne 18s ease-in-out infinite;
+        }
+        .gold-orb-2 {
+            animation: goldDriftTwo 22s ease-in-out infinite;
+        }
+
+        /* Hero Gradient Typography with Generous Descender Clearance */
+        .hero-gold-text {
+            background: linear-gradient(105deg, #FEF3C7 0%, #FDE68A 28%, #FDBA74 64%, #F59E0B 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
+            line-height: 1.24;
+            padding-bottom: 0.14em;
         }
 
-        /* Liquid Glass Card with Top Specular Rim & Interactive Sheen */
+        /* Liquid Glass Card with Sweeping Gold Rim Light */
+        @keyframes goldBeamSweep {
+            0% { transform: translateX(-140%) rotate(22deg); }
+            45%, 100% { transform: translateX(260%) rotate(22deg); }
+        }
+
         .gloss-card {
             position: relative;
             overflow: hidden;
-            background: linear-gradient(155deg, rgba(28, 34, 48, 0.72) 0%, rgba(14, 18, 28, 0.62) 100%);
-            backdrop-filter: blur(24px) saturate(180%);
-            -webkit-backdrop-filter: blur(24px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.11);
+            background: linear-gradient(160deg, rgba(25, 31, 46, 0.76) 0%, rgba(12, 16, 26, 0.68) 100%);
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            border: 1px solid rgba(251, 191, 36, 0.16);
             box-shadow:
-                0 20px 44px -16px rgba(0, 0, 0, 0.78),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
-                inset 0 0 24px rgba(253, 186, 116, 0.03);
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+                0 24px 54px -18px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 0 rgba(254, 243, 199, 0.24),
+                inset 0 0 32px rgba(245, 158, 11, 0.03);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        /* Diagonal Glass Reflection Streak */
+        /* Periodic Subtle Moving Gold Light Sweep */
         .gloss-card::after {
             content: "";
             position: absolute;
-            top: -40%;
-            left: -20%;
-            width: 65%;
-            height: 180%;
-            background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.045) 50%, transparent 70%);
-            transform: rotate(12deg);
+            top: -50%;
+            left: 0;
+            width: 38%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent 0%, rgba(253, 230, 138, 0.065) 50%, transparent 100%);
             pointer-events: none;
+            animation: goldBeamSweep 9s ease-in-out infinite;
         }
 
-        /* Cursor-Tracked Specular Glow */
+        /* Interactive Cursor-Tracked Gold Spotlight */
         .gloss-card::before {
             content: "";
             position: absolute;
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            transition: opacity 0.25s ease;
-            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(253, 186, 116, 0.16), rgba(56, 189, 248, 0.08) 40%, transparent 70%);
+            transition: opacity 0.28s ease;
+            background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(251, 191, 36, 0.16), rgba(56, 189, 248, 0.06) 45%, transparent 72%);
         }
         .gloss-card:hover::before {
             opacity: 1;
         }
         .gloss-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(253, 186, 116, 0.38);
+            border-color: rgba(251, 191, 36, 0.42);
             box-shadow:
-                0 24px 50px -14px rgba(0, 0, 0, 0.85),
-                0 0 28px -8px rgba(251, 146, 60, 0.22),
-                inset 0 1px 0 0 rgba(255, 255, 255, 0.32);
+                0 28px 60px -16px rgba(0, 0, 0, 0.9),
+                0 0 34px -10px rgba(245, 158, 11, 0.26),
+                inset 0 1px 0 0 rgba(254, 243, 199, 0.36);
         }
 
-        /* Warm Illuminated Primary CTA Button */
-        .warm-cta {
-            background: linear-gradient(135deg, #FDE68A 0%, #FDBA74 52%, #F59E0B 100%);
-            box-shadow: 0 0 28px rgba(251, 146, 60, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        /* Illuminated Gold CTA Button */
+        .gold-btn {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDBA74 48%, #F59E0B 100%);
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.85);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .warm-cta:hover {
+        .gold-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 0 36px rgba(251, 146, 60, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-        }
-
-        /* Custom Slider */
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: transparent;
-            cursor: pointer;
-        }
-        input[type="range"]::-webkit-slider-runnable-track {
-            height: 5px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #38BDF8 0%, #F59E0B 100%);
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 16px;
-            height: 16px;
-            border-radius: 9999px;
-            background: #FFFBEB;
-            border: 2px solid #F59E0B;
-            margin-top: -5.5px;
-            box-shadow: 0 0 12px rgba(245, 158, 11, 0.9);
+            box-shadow: 0 0 40px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
         #detailDrawer {
@@ -145,98 +141,101 @@
         }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #080A0F; }
-        ::-webkit-scrollbar-thumb { background: #262E40; border-radius: 999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #FDBA74; }
+        ::-webkit-scrollbar-track { background: #07090E; }
+        ::-webkit-scrollbar-thumb { background: #293246; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FBBF24; }
     </style>
 </head>
 <body class="text-slate-100 font-sans antialiased selection:bg-amber-400/25 selection:text-amber-200 overflow-x-hidden">
 
-    <!-- ==================== FLOATING GLASS PILL NAVBAR ==================== -->
+    <!-- ==================== AMBIENT DRIFTING GOLD LIGHTING LAYER ==================== -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="gold-orb-1 absolute -top-24 left-[8%] w-[520px] h-[520px] rounded-full bg-amber-500/20 blur-[140px]"></div>
+        <div class="gold-orb-2 absolute top-[38%] -right-24 w-[480px] h-[480px] rounded-full bg-amber-400/15 blur-[150px]"></div>
+        <div class="gold-orb-1 absolute bottom-[8%] left-[22%] w-[440px] h-[440px] rounded-full bg-orange-400/10 blur-[140px]"></div>
+    </div>
+
+    <!-- ==================== FLOATING GLASS PILL NAVIGATION ==================== -->
     <header class="sticky top-4 z-40 px-4 sm:px-6">
-        <div class="max-w-6xl mx-auto gloss-card rounded-full px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto gloss-card rounded-full px-5 sm:px-7 h-15 py-3 flex items-center justify-between gap-4">
             <a href="#top" class="flex items-center gap-2 text-sm sm:text-base font-display font-bold tracking-tight shrink-0">
                 <span class="text-white">Vijay Badugu</span>
                 <span class="text-amber-300">Portfolio</span>
             </a>
 
-            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-xs sm:text-[13px] font-medium text-slate-300">
-                <a href="#projects" class="hover:text-amber-200 transition-colors">Engineering</a>
-                <a href="#research" class="hover:text-amber-200 transition-colors">Research</a>
-                <a href="#screenplay" class="hover:text-amber-200 transition-colors">Screenplay</a>
-                <a href="#experience" class="hover:text-amber-200 transition-colors">Experience</a>
-                <a href="#credentials" class="hover:text-amber-200 transition-colors">Credentials</a>
-                <a href="#contact" class="hover:text-amber-200 transition-colors">Contact</a>
+            <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-6 text-xs sm:text-[13px] font-medium text-slate-300">
+                <a href="#projects" class="hover:text-amber-300 transition-colors">Engineering Projects (5)</a>
+                <a href="#creativity" class="hover:text-amber-300 transition-colors">Creativity &amp; Story</a>
+                <a href="#experience" class="hover:text-amber-300 transition-colors">Experience</a>
+                <a href="#credentials" class="hover:text-amber-300 transition-colors">Credentials</a>
+                <a href="#contact" class="hover:text-amber-300 transition-colors">Contact</a>
             </nav>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openDrawer('cert', 'samsung')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-amber-300/40 hover:border-amber-300 text-[11px] font-semibold text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <button type="button" onclick="openDrawer('cert', 'samsung')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-300/45 hover:border-amber-300 text-[11px] font-semibold text-amber-200 shadow-[0_0_20px_rgba(245,158,11,0.2)] transition-all">
                     <i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i>
                     <span>Samsung Members Star · Dec 2026</span>
                 </button>
-                <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-full bg-white/5 border border-white/10 text-slate-200">
+                <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-full bg-white/5 border border-white/10 text-slate-200">
                     <i data-lucide="menu" class="w-4 h-4"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 gloss-card rounded-2xl p-3 grid grid-cols-2 gap-1.5 text-xs font-medium">
-            <a href="#projects" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Engineering</a>
-            <a href="#research" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Research</a>
-            <a href="#screenplay" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Screenplay</a>
+        <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 gloss-card rounded-2xl p-3 grid grid-cols-2 gap-1.5 text-xs font-medium">
+            <a href="#projects" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Projects (5)</a>
+            <a href="#creativity" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Creativity &amp; Story</a>
             <a href="#experience" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Experience</a>
             <a href="#credentials" class="mobile-link px-3 py-2 rounded-xl hover:bg-white/10">Credentials</a>
-            <a href="#contact" class="mobile-link px-3 py-2 rounded-xl bg-amber-300 text-slate-950 font-bold text-center">Contact</a>
+            <a href="#contact" class="mobile-link col-span-2 px-3 py-2 rounded-xl bg-amber-300 text-slate-950 font-bold text-center">Contact</a>
         </div>
     </header>
 
-    <!-- ==================== MAIN CONTAINER ==================== -->
-    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24 space-y-20">
+    <!-- ==================== MAIN CONTENT (SPACIOUS MULTI-SECTION ARCHITECTURE) ==================== -->
+    <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-28 space-y-28">
 
-        <!-- ==================== HERO SECTION (TEXT LEFT + 2x2 GLASS METRICS GRID RIGHT) ==================== -->
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- ==================== HERO SECTION (GENEROUS BREATHING ROOM, NO PHOTO) ==================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
-            <!-- Left 6 Columns: Warm Gradient Name, Bio & Illuminated Buttons -->
-            <div class="lg:col-span-6 space-y-6">
-                <div class="space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 font-mono text-[11px] text-amber-200/90">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <!-- Left 6 Columns: Improved Vertical Spacing Around Name & Title -->
+            <div class="lg:col-span-6 space-y-7">
+                <div>
+                    <span class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-300/30 font-mono text-xs text-amber-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>B.TECH MECHANICAL ENGINEERING · IIT ROPAR</span>
-                    </div>
+                    </span>
+                </div>
 
-                    <h1 class="font-display text-5xl sm:text-6xl font-extrabold tracking-tight hero-gradient-text leading-[1.06]">
+                <div class="space-y-3">
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight hero-gold-text">
                         Vijay Badugu
                     </h1>
-
-                    <p class="text-base sm:text-lg text-slate-300 font-medium">
-                        Mechanical Engineer · IIT Ropar Class of 2027 (<span class="font-mono text-sm text-amber-200">2022MEB1303</span>)
+                    <p class="text-lg sm:text-xl text-slate-200 font-medium tracking-tight pt-1">
+                        Mechanical Engineer · IIT Ropar Class of 2027 (<span class="font-mono text-base text-amber-300">2022MEB1303</span>)
                     </p>
                 </div>
 
-                <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
-                    Specializing in high-temperature duplex Ni/&beta;-NiAl gun barrel surface treatments, 7–10 kV electrostatic IoT air purification lattices, heavy industrial engineering at BHEL, and regional crime-thriller screenwriting.
+                <p class="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-xl">
+                    Focused on high-temperature duplex Ni/&beta;-NiAl gun barrel surface treatments, 7–10 kV electrostatic IoT air purification lattices, heavy industrial manufacturing workflows at BHEL, and bilingual crime-thriller screenwriting.
                 </p>
 
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-3.5 pt-1">
-                    <a href="#projects" class="warm-cta inline-flex items-center gap-2 px-6 py-3 rounded-xl text-slate-950 font-display text-sm font-bold">
-                        <span>Launch Hardware Archive</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                <div class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="#projects" class="gold-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-slate-950 font-display text-sm font-bold">
+                        <span>Explore All 5 Projects</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
                     </a>
-                    <a href="#contact" class="gloss-card inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-100">
+                    <a href="#contact" class="gloss-card inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-100">
                         <span>Direct Contact</span>
                     </a>
                 </div>
 
-                <!-- Quick Copy Email Pills -->
-                <div class="flex flex-wrap items-center gap-2.5 pt-1 font-mono text-xs">
-                    <button type="button" onclick="copyEmail('2022meb1303@iitrpr.ac.in')" class="gloss-card inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white">
+                <div class="flex flex-wrap items-center gap-3 pt-1 font-mono text-xs">
+                    <button type="button" onclick="copyEmail('2022meb1303@iitrpr.ac.in')" class="gloss-card inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-200 hover:text-amber-200">
                         <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-sky-400"></i>
                         <span>2022meb1303@iitrpr.ac.in</span>
                         <i data-lucide="copy" class="w-3 h-3 opacity-60"></i>
                     </button>
-                    <button type="button" onclick="copyEmail('vijay.badugu05@gmail.com')" class="gloss-card inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-slate-300 hover:text-white">
+                    <button type="button" onclick="copyEmail('vijay.badugu05@gmail.com')" class="gloss-card inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-200 hover:text-amber-200">
                         <i data-lucide="mail" class="w-3.5 h-3.5 text-amber-400"></i>
                         <span>vijay.badugu05@gmail.com</span>
                         <i data-lucide="copy" class="w-3 h-3 opacity-60"></i>
@@ -244,42 +243,42 @@
                 </div>
             </div>
 
-            <!-- Right 6 Columns: 2x2 Illuminated Glass Telemetry Matrix (No Photo) -->
+            <!-- Right 6 Columns: 2x2 Illuminated Telemetry Card -->
             <div class="lg:col-span-6">
-                <div class="gloss-card rounded-3xl p-5 sm:p-7 space-y-5">
-                    <div class="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[11px]">
-                        <span class="text-amber-300 font-bold tracking-wider uppercase">VERIFIED TELEMETRY // 2022MEB1303</span>
-                        <span class="text-slate-400">IIT ROPAR · BATCH 2027</span>
+                <div class="gloss-card rounded-3xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3.5 font-mono text-xs">
+                        <span class="text-amber-300 font-bold tracking-wider uppercase">ENGINEERING TELEMETRY // 2022MEB1303</span>
+                        <span class="text-slate-400">BATCH 2027</span>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 space-y-1 hover:border-amber-300/40 transition-colors">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-amber-300/40 transition-colors">
                             <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">HTLA Synthesis</span>
-                            <span class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300 block">1000°C</span>
+                            <span class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300 block">~1000°C</span>
                             <span class="text-xs text-slate-400 block">β-NiAl &amp; γ'-Ni₃Al Coatings</span>
                         </div>
 
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 space-y-1 hover:border-emerald-400/40 transition-colors">
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-emerald-400/40 transition-colors">
                             <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">IoT Air Lattice</span>
                             <span class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-400 block">-40.97%</span>
-                            <span class="text-xs text-slate-400 block">PM2.5 Purification Drop</span>
+                            <span class="text-xs text-slate-400 block">PM2.5 Field Reduction</span>
                         </div>
 
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 space-y-1 hover:border-sky-400/40 transition-colors">
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">Aviation License</span>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-sky-400/40 transition-colors">
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">Aviation UAV</span>
                             <span class="font-display text-2xl sm:text-3xl font-extrabold text-sky-300 block">DGCA</span>
-                            <span class="text-xs text-slate-400 block">UAV Drone Pilot Trainee</span>
+                            <span class="text-xs text-slate-400 block">Drone Pilot Trainee</span>
                         </div>
 
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 sm:p-5 space-y-1 hover:border-amber-300/40 transition-colors">
-                            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">Community</span>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-1.5 hover:border-amber-300/40 transition-colors">
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-slate-400 block">Ambassador</span>
                             <span class="font-display text-2xl sm:text-3xl font-extrabold text-amber-200 block">Samsung</span>
                             <span class="text-xs text-slate-400 block">Members Star (Dec 2026)</span>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-[11px] text-slate-400">
-                        <span>BASE: Rupnagar, PB · Vijayawada, AP</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 font-mono text-xs text-slate-400">
+                        <span>Rupnagar, Punjab · Vijayawada, AP</span>
                         <span class="text-emerald-400 font-semibold">Inter-IIT Cricket Bronze (IYSC)</span>
                     </div>
                 </div>
@@ -287,390 +286,496 @@
 
         </section>
 
-        <!-- ==================== FEATURED PROJECTS BENTO GRID (MERGED 3D CUTAWAY + GLOSS) ==================== -->
-        <section id="projects" class="scroll-mt-24 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Featured Projects</h2>
-                <span class="font-mono text-xs text-slate-400">Interactive CAD Cutaway &amp; Live Field Telemetry</span>
+        <!-- ==================== SECTION 01: 5 SEPARATE ENGINEERING & RESEARCH PROJECTS ==================== -->
+        <section id="projects" class="scroll-mt-24 space-y-12">
+            <div class="border-b border-white/10 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-300">01 // ENGINEERING &amp; RESEARCH ARCHIVE</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Featured Projects (01 – 05)</h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">Interactive 3D Simulations &amp; Technical Specifications</span>
             </div>
 
-            <!-- Bento Layout: Left 6 Cols = Hero Gun Barrel 3D Cutaway + Live Telemetry; Right 6 Cols = 2x2 Cards -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                
-                <!-- LEFT 6 COLS: MERGED HERO CARD — Gun Barrel 3D Cutaway + Live Microhardness & XRD Telemetry -->
-                <article class="lg:col-span-6 gloss-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
-                    <div class="space-y-4">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <h3 class="font-display text-lg sm:text-xl font-bold text-white">Surface Treatment of Gun Barrel</h3>
-                                <p class="font-mono text-xs text-amber-300/90 mt-0.5">(CP302/CP303) · IIT Ropar Capstone</p>
+            <!-- ==================== PROJECT 01: GUN BARREL DUPLEX COATINGS + 4.5s BALLISTIC THERMAL DEMO ==================== -->
+            <article class="gloss-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 font-bold">PROJECT 01 · CAPSTONE I &amp; II (CP302 / CP303)</span>
+                            <span class="text-slate-400">AY 2025–26 · IIT ROPAR</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white pt-1">
+                            Life Enhancement of Gun Barrel Using Surface Treatment Techniques
+                        </h3>
+                        <p class="font-mono text-xs text-slate-300">
+                            Supervised by <strong class="text-amber-200">Dr. Harpreet Singh</strong> (Mechanical Eng.) &amp; <strong class="text-amber-200">Dr. Pratik K. Ray</strong> (Metallurgical &amp; Materials Eng.)
+                        </p>
+                    </div>
+                    <button type="button" onclick="openDrawer('project', 'cp302')" class="self-start lg:self-center px-4 py-2.5 rounded-xl bg-white/5 border border-amber-300/40 hover:border-amber-300 font-mono text-xs font-bold text-amber-200 shrink-0 transition-colors">
+                        Full Technical Dossier &gt;
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left 7 Cols: Interactive 3D Shaded Cutaway + 4.5-Second Live Ballistic Firing Cycle -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="rounded-2xl bg-[#060911] border border-amber-400/25 p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                <span class="text-amber-300 font-bold flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                                    LIVE 4.5s BALLISTIC THERMAL SIMULATION
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="barrelModeBtn" onclick="toggleBarrelMode()" class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-300/50 text-amber-200 text-[11px] font-bold">
+                                        Mode: Duplex Ni/β-NiAl
+                                    </button>
+                                    <button type="button" onclick="triggerBarrelCycle()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold">
+                                        Replay 4.5s
+                                    </button>
+                                </div>
                             </div>
-                            <button type="button" onclick="openDrawer('project', 'cp302')" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 hover:border-amber-300 font-mono text-[11px] font-bold text-amber-200 shrink-0 transition-colors">
-                                Dossier &gt;
-                            </button>
+
+                            <!-- 3D Cylindrical Cutaway Canvas -->
+                            <canvas id="barrelSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F]"></canvas>
+
+                            <div class="grid grid-cols-3 gap-2.5 font-mono text-[11px]">
+                                <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-[9px] text-slate-400 block">CYCLE STAGE</span>
+                                    <span id="barrelStageText" class="text-amber-300 font-bold">Propellant Flash (~1000°C)</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-[9px] text-slate-400 block">BARRIER RESPONSE</span>
+                                    <span id="barrelBarrierText" class="text-emerald-400 font-bold">α-Al₂O₃ + Ni Block</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-[9px] text-slate-400 block">SUBSTRATE CORE</span>
+                                    <span id="barrelCoreText" class="text-sky-300 font-bold">128.67 HV Preserved</span>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- High-Precision Isometric 3D Cylinder Cutaway SVG (Merged from Clipping 2) -->
-                        <div class="rounded-2xl bg-[#070B12]/90 border border-sky-400/20 p-3.5 relative overflow-hidden">
-                            <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 mb-1">
-                                <span class="text-sky-400 font-semibold">DUPLEX Ni / β-NiAl SECTION</span>
-                                <span id="cutawayTempBadge" class="text-amber-300 font-bold">HTLA ~1000°C</span>
+                        <!-- Bottom Microhardness & XRD Phase Profile Curves -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="rounded-2xl bg-[#060911] border border-white/10 p-3.5">
+                                <div class="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
+                                    <span>Vickers Microhardness</span>
+                                    <span class="text-sky-300 font-bold">128.67 HV 0.5</span>
+                                </div>
+                                <svg viewBox="0 0 220 52" class="w-full h-12">
+                                    <polyline points="10,40 52,26 95,30 138,14 178,16 210,15" fill="none" stroke="#38BDF8" stroke-width="2.2"/>
+                                    <circle cx="10" cy="40" r="3" fill="#38BDF8"/><circle cx="52" cy="26" r="3" fill="#38BDF8"/><circle cx="95" cy="30" r="3" fill="#38BDF8"/><circle cx="138" cy="14" r="3" fill="#38BDF8"/><circle cx="178" cy="16" r="3" fill="#38BDF8"/><circle cx="210" cy="15" r="3" fill="#38BDF8"/>
+                                </svg>
                             </div>
+                            <div class="rounded-2xl bg-[#060911] border border-white/10 p-3.5">
+                                <div class="flex justify-between font-mono text-[10px] text-slate-400 mb-1.5">
+                                    <span>XRD Phase Profile</span>
+                                    <span class="text-amber-300 font-bold">β-NiAl &amp; γ'-Ni₃Al</span>
+                                </div>
+                                <svg viewBox="0 0 220 52" class="w-full h-12">
+                                    <polyline points="6,44 44,44 52,24 58,44 82,44 90,10 96,44 138,44 146,28 154,44 182,44 188,20 194,44 214,44" fill="none" stroke="#FBBF24" stroke-width="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
 
-                            <svg viewBox="0 0 560 225" class="w-full h-auto select-none" role="img" aria-label="3D Isometric Cutaway of Gun Barrel Duplex Coating">
-                                <defs>
-                                    <pattern id="bentoGrid" width="18" height="18" patternUnits="userSpaceOnUse">
-                                        <path d="M 18 0 L 0 0 0 18" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="0.7"/>
-                                    </pattern>
-                                    <linearGradient id="outerGold" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.85"/>
-                                        <stop offset="50%" stop-color="#D97706" stop-opacity="0.75"/>
-                                        <stop offset="100%" stop-color="#92400E" stop-opacity="0.9"/>
-                                    </linearGradient>
-                                    <linearGradient id="midCyan" x1="0" y1="0" x2="1" y2="1">
-                                        <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.75"/>
-                                        <stop offset="100%" stop-color="#0284C7" stop-opacity="0.85"/>
-                                    </linearGradient>
-                                    <linearGradient id="coreSteel" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.7"/>
-                                        <stop offset="50%" stop-color="#475569" stop-opacity="0.85"/>
-                                        <stop offset="100%" stop-color="#1E293B" stop-opacity="0.95"/>
-                                    </linearGradient>
-                                </defs>
-
-                                <rect width="560" height="225" rx="10" fill="url(#bentoGrid)"/>
-
-                                <!-- Isometric Angled Cylinder Group (-24 deg tilt for 3D cutaway look) -->
-                                <g transform="translate(275, 118) rotate(-24)">
-                                    <!-- Rear Steel Sleeve -->
-                                    <rect x="65" y="-36" width="85" height="72" rx="6" fill="url(#coreSteel)" stroke="#38BDF8" stroke-width="1.3"/>
-                                    <ellipse cx="150" cy="0" rx="12" ry="36" fill="#1E293B" stroke="#38BDF8" stroke-width="1.3"/>
-
-                                    <!-- Outer Beta-NiAl Gold Coating Shell -->
-                                    <g class="cursor-pointer" onclick="inspectCutaway('beta')">
-                                        <rect x="-55" y="-42" width="135" height="84" rx="8" fill="url(#outerGold)" stroke="#FDE68A" stroke-width="1.5"/>
-                                        <ellipse cx="-55" cy="0" rx="14" ry="42" fill="#0F172A" stroke="#FDE68A" stroke-width="1.5"/>
-                                    </g>
-
-                                    <!-- Gamma-Prime Ni3Al Intermetallic Layer -->
-                                    <g class="cursor-pointer" onclick="inspectCutaway('gamma')">
-                                        <rect x="-85" y="-35" width="90" height="70" rx="6" fill="#334155" stroke="#94A3B8" stroke-width="1.3"/>
-                                        <ellipse cx="-85" cy="0" rx="12" ry="35" fill="#0B111E" stroke="#94A3B8" stroke-width="1.3"/>
-                                    </g>
-
-                                    <!-- Watts-Bath Ni Interlayer (Cyan Band) -->
-                                    <g class="cursor-pointer" onclick="inspectCutaway('nickel')">
-                                        <rect x="-35" y="-36" width="55" height="72" fill="url(#midCyan)" stroke="#7DD3FC" stroke-width="1.3"/>
-                                    </g>
-
-                                    <!-- Inner Steel Substrate Bore Tube -->
-                                    <g class="cursor-pointer" onclick="inspectCutaway('steel')">
-                                        <rect x="-155" y="-27" width="125" height="54" rx="5" fill="url(#coreSteel)" stroke="#7DD3FC" stroke-width="1.4"/>
-                                        <ellipse cx="-155" cy="0" rx="10" ry="27" fill="#060A12" stroke="#7DD3FC" stroke-width="1.6"/>
-                                        <ellipse cx="-155" cy="0" rx="6" ry="17" fill="#030508" stroke="#38BDF8" stroke-width="1"/>
-                                    </g>
-                                </g>
-
-                                <!-- Crisp Leader Callouts (Matching Reference Clipping) -->
-                                <!-- Outer Beta-NiAl -->
-                                <polyline points="255,75 235,34 195,34" fill="none" stroke="#FBBF24" stroke-width="1.3"/>
-                                <circle cx="255" cy="75" r="3" fill="#FBBF24"/>
-                                <text x="190" y="31" text-anchor="end" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11" font-weight="700">OUTER β-NiAl COATING</text>
-                                <text x="190" y="45" text-anchor="end" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">~1000°C</text>
-
-                                <!-- Gamma-Prime Intermetallic -->
-                                <polyline points="205,104 185,72 155,72" fill="none" stroke="#38BDF8" stroke-width="1.3"/>
-                                <circle cx="205" cy="104" r="3" fill="#38BDF8"/>
-                                <text x="150" y="75" text-anchor="end" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">γ'-Ni₃Al INTERMETALLIC</text>
-
-                                <!-- Ni Interlayer -->
-                                <polyline points="300,122 335,172 375,172" fill="none" stroke="#FBBF24" stroke-width="1.3"/>
-                                <circle cx="300" cy="122" r="3" fill="#FBBF24"/>
-                                <text x="380" y="170" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">Ni INTERLAYER</text>
-                                <text x="380" y="183" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">(50–80 μm)</text>
-
-                                <!-- Steel Substrate -->
-                                <polyline points="215,152 245,198 280,198" fill="none" stroke="#38BDF8" stroke-width="1.3"/>
-                                <circle cx="215" cy="152" r="3" fill="#38BDF8"/>
-                                <text x="285" y="196" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">STEEL SUBSTRATE</text>
-                                <text x="285" y="209" fill="#7DD3FC" font-family="JetBrains Mono, monospace" font-size="9.5">128.67 HV 0.5</text>
-                            </svg>
-
-                            <p id="cutawayReadout" class="font-mono text-[10px] text-slate-400 mt-1">
-                                Tap any coating layer above to inspect phase composition.
+                    <!-- Right 5 Cols: Detailed Engineering Breakdown -->
+                    <div class="lg:col-span-5 space-y-5 text-sm text-slate-300 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                            <span class="font-mono text-xs font-bold text-amber-300 block">01 // WATTS-BATH NICKEL ELECTROPLATING (CP302)</span>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                Established baseline mild steel Vickers microhardness at <strong>128.67 HV 0.5</strong>. Optimized low-voltage Watts-bath electroplating (<strong>1 V, 0.016 A, ~0.051 mg/min</strong>) to deposit a uniform <strong>50–80 μm</strong> nickel interlayer that blocks brittle Fe–Al intermetallic phase growth.
                             </p>
                         </div>
 
-                        <!-- Interactive Thermal Slider -->
-                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 space-y-2">
-                            <div class="flex items-center justify-between font-mono text-[11px]">
-                                <span class="text-slate-400">FURNACE / BORE REGIME:</span>
-                                <span id="bentoTempLabel" class="text-amber-300 font-bold">1000 °C · β-NiAl + γ'-Ni₃Al</span>
+                        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                            <span class="font-mono text-xs font-bold text-sky-300 block">02 // HTLA PACK CEMENTATION ALUMINIZING (CP303)</span>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                Conducted high-temperature low-activity (HTLA) pack cementation at <strong>~1000 °C</strong> for 4–6 hours using a <strong>15 / 81 / 4 wt.% Al / Al₂O₃ / NH₄Cl</strong> powder mixture on both rectangular and hollow cylindrical steel coupons.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 space-y-1.5">
+                            <span class="font-mono text-xs font-bold text-emerald-400 block">03 // XRD VALIDATION &amp; BORE UNIFORMITY</span>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                Cu-Kα X-ray diffraction confirmed formation of oxidation-resistant <strong>β-NiAl</strong> and <strong>γ'-Ni₃Al</strong> intermetallic phases, demonstrating superior coating uniformity along curved cylindrical bore geometries.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== PROJECT 02: IONIZATION AIR PURIFYING LATTICE + 4.5s AIRFLOW DEMO ==================== -->
+            <article class="gloss-card rounded-3xl p-6 sm:p-10 space-y-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-6">
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                            <span class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold">PROJECT 02 · DESIGN PROJECT (CP301)</span>
+                            <span class="text-slate-400">7–10 kV ELECTROSTATIC HARDWARE</span>
+                        </div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white pt-1">
+                            Ionization-Assisted Air Purifying Lattice
+                        </h3>
+                        <p class="font-mono text-xs text-slate-300">
+                            Co-engineered with <strong class="text-sky-300">Aman Tadavi (2022MEB1355)</strong> · Supervised by <strong class="text-sky-300">Dr. Prabir Sarkar</strong>, IIT Ropar
+                        </p>
+                    </div>
+                    <button type="button" onclick="openDrawer('project', 'cp301')" class="self-start lg:self-center px-4 py-2.5 rounded-xl bg-white/5 border border-sky-400/40 hover:border-sky-400 font-mono text-xs font-bold text-sky-300 shrink-0 transition-colors">
+                        30-Day Trial Report &gt;
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left 7 Cols: 3D Pine Jali Lattice + 4.5-Second Live Airflow & Electrostatic Capture Canvas -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="rounded-2xl bg-[#060911] border border-sky-400/25 p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                                <span class="text-sky-300 font-bold flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    LIVE 4.5s AIRFLOW &amp; IONIZATION CAPTURE DEMO
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="hvPowerBtn" onclick="toggleHvPower()" class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold">
+                                        HV 8.5 kV: ON
+                                    </button>
+                                    <button type="button" onclick="resetAirParticles()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold">
+                                        Replay 4.5s
+                                    </button>
+                                </div>
                             </div>
-                            <input type="range" min="400" max="1100" step="50" value="1000" oninput="updateBentoThermal(this.value)" class="w-full">
+
+                            <!-- 3D Pine Jali + Airflow Particle Simulation Canvas -->
+                            <canvas id="airSimCanvas" width="660" height="270" class="w-full h-auto rounded-xl border border-white/10 bg-[#05080F]"></canvas>
+
+                            <div class="grid grid-cols-3 gap-2.5 font-mono text-[11px]">
+                                <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-[9px] text-slate-400 block">EXTERIOR INTAKE</span>
+                                    <span class="text-amber-300 font-bold">95.4 µg/m³ PM2.5</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-[9px] text-slate-400 block">CORONA MESH</span>
+                                    <span id="hvStatusText" class="text-sky-300 font-bold">7–10 kV Ionizing</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <span class="text-[9px] text-slate-400 block">INTERIOR OUTPUT</span>
+                                    <span id="interiorPmText" class="text-emerald-400 font-bold">56.3 µg/m³ (-40.97%)</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Bottom Live Telemetry Strip: Microhardness Curve & XRD Phase Profile (Merged from Clipping 2) -->
-                    <div class="pt-2 border-t border-white/10 space-y-2">
-                        <span class="font-mono text-[10px] font-bold tracking-wider uppercase text-sky-400 block">LIVE TELEMETRY</span>
-                        <div class="grid grid-cols-2 gap-3">
-                            <!-- Microhardness Profile -->
-                            <div class="rounded-xl bg-[#070B12]/90 border border-white/10 p-2.5">
-                                <div class="flex justify-between font-mono text-[9px] text-slate-400 mb-1">
-                                    <span>Microhardness</span>
-                                    <span class="text-sky-300">128.67 HV</span>
-                                </div>
-                                <svg viewBox="0 0 180 48" class="w-full h-11">
-                                    <polyline points="8,36 42,24 78,28 115,14 148,16 172,15" fill="none" stroke="#38BDF8" stroke-width="2"/>
-                                    <circle cx="8" cy="36" r="2.5" fill="#38BDF8"/>
-                                    <circle cx="42" cy="24" r="2.5" fill="#38BDF8"/>
-                                    <circle cx="78" cy="28" r="2.5" fill="#38BDF8"/>
-                                    <circle cx="115" cy="14" r="2.5" fill="#38BDF8"/>
-                                    <circle cx="148" cy="16" r="2.5" fill="#38BDF8"/>
-                                    <circle cx="172" cy="15" r="2.5" fill="#38BDF8"/>
-                                </svg>
-                            </div>
+                    <!-- Right 5 Cols: Hardware Design & 30-Day NH-205 Telemetry -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Engineered a <strong>60×120 cm seasoned pine wood <em>jali</em> window frame</strong> featuring <strong>30° inclined louvers</strong> and an integrated stainless steel collector mesh energized by a <strong>7–10 kV DC Flyback transformer</strong>, validated across a 30-day NH-205 highway trial using dual Arduino + ESP8266 sensor stations.
+                        </p>
 
-                            <!-- XRD Phase Profile -->
-                            <div class="rounded-xl bg-[#070B12]/90 border border-white/10 p-2.5">
-                                <div class="flex justify-between font-mono text-[9px] text-slate-400 mb-1">
-                                    <span>XRD Phase Profile</span>
-                                    <span class="text-amber-300">Cu-Kα</span>
+                        <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3 font-mono text-xs">
+                            <span class="text-sky-300 font-bold block">30-DAY FIELD REDUCTION METRICS (R STUDIO)</span>
+                            <div class="space-y-2.5">
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1"><span>PM2.5 (95.4 → 56.3 µg/m³)</span><span class="text-emerald-400 font-bold">-40.97%</span></div>
+                                    <div class="w-full h-2 rounded-full bg-white/10"><div class="h-full rounded-full bg-emerald-400" style="width:86%"></div></div>
                                 </div>
-                                <svg viewBox="0 0 180 48" class="w-full h-11">
-                                    <polyline points="4,40 36,40 42,24 47,40 66,40 72,10 77,40 112,40 118,28 124,40 148,40 153,20 158,40 176,40" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
-                                </svg>
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1"><span>PM10 (152.3 → 92.1 µg/m³)</span><span class="text-emerald-400 font-bold">-39.50%</span></div>
+                                    <div class="w-full h-2 rounded-full bg-white/10"><div class="h-full rounded-full bg-emerald-400" style="width:82%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1"><span>H₂S (3.9 → 2.4 ppm)</span><span class="text-sky-300 font-bold">-38.50%</span></div>
+                                    <div class="w-full h-2 rounded-full bg-white/10"><div class="h-full rounded-full bg-sky-400" style="width:79%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-1"><span>CO (2.43 → 1.69 ppm) &amp; NO₂</span><span class="text-amber-300 font-bold">-30.45% / -16.9%</span></div>
+                                    <div class="w-full h-2 rounded-full bg-white/10"><div class="h-full rounded-full bg-amber-400" style="width:65%"></div></div>
+                                </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ==================== PROJECTS 03, 04 & 05: DEDICATED RESEARCH SHOWCASE CARDS ==================== -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- PROJECT 03 -->
+                <article class="gloss-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-300/35 text-amber-200 font-bold">PROJECT 03 · POSTER</span>
+                            <span class="text-slate-400">NOV 2025</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white leading-snug">
+                            Gun Barrel Ballistic Stress &amp; Bore Treatment
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Presented at IIT Ropar under Dr. Harpreet Singh &amp; Dr. Pratik K. Ray. Modeled thick-walled Lamé hoop stresses (<strong>200–400 MPa</strong>) in AISI 4140/4150 steel barrels and compared bore protection via duplex Ni/β-NiAl coatings, hard chrome, and nitriding.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                        <span class="text-amber-300">AISI 4140/4150 · Lamé Stress</span>
+                        <button type="button" onclick="openDrawer('project', 'barrel')" class="font-bold text-white hover:text-amber-300">Inspect &gt;</button>
                     </div>
                 </article>
 
-                <!-- RIGHT 6 COLS: 2x2 BENTO STACK -->
-                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    
-                    <!-- Card A: Ionization Air Purifying Lattice (CP301) -->
-                    <article class="gloss-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
-                        <div class="space-y-3">
-                            <div>
-                                <h3 class="font-display text-base font-bold text-white leading-snug">Ionization Air Purifying Lattice</h3>
-                                <span class="font-mono text-[11px] text-sky-400">(CP301) · 7–10 kV DC</span>
-                            </div>
-
-                            <!-- Isometric Pine Wood Jali Mesh SVG -->
-                            <div class="rounded-2xl bg-[#070B12]/90 border border-white/10 p-3 flex items-center justify-between gap-2">
-                                <svg viewBox="0 0 130 95" class="w-28 h-20 shrink-0">
-                                    <polygon points="20,22 72,8 72,76 20,90" fill="rgba(217,119,6,0.2)" stroke="#FBBF24" stroke-width="1.5"/>
-                                    <polygon points="26,26 66,15 66,71 26,82" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>
-                                    <line x1="26" y1="36" x2="66" y2="25" stroke="#38BDF8" stroke-width="0.8"/>
-                                    <line x1="26" y1="48" x2="66" y2="37" stroke="#38BDF8" stroke-width="0.8"/>
-                                    <line x1="26" y1="60" x2="66" y2="49" stroke="#38BDF8" stroke-width="0.8"/>
-                                    <line x1="26" y1="72" x2="66" y2="61" stroke="#38BDF8" stroke-width="0.8"/>
-                                    <!-- Airflow Arrows -->
-                                    <path d="M 78 32 L 112 24 M 106 21 L 113 24 L 108 29" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
-                                    <path d="M 78 52 L 112 44 M 106 41 L 113 44 L 108 49" fill="none" stroke="#34D399" stroke-width="1.5"/>
-                                </svg>
-                                <div class="font-mono text-[10px] space-y-1.5 flex-1">
-                                    <div class="text-slate-400">30-DAY TRIAL</div>
-                                    <div class="text-emerald-400 font-bold text-xs">-40.97% PM2.5</div>
-                                    <div class="text-sky-300">-39.50% PM10</div>
-                                    <div class="text-amber-300">-38.50% H₂S</div>
-                                </div>
-                            </div>
+                <!-- PROJECT 04 -->
+                <article class="gloss-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-bold">PROJECT 04 · HS202</span>
+                            <span class="text-slate-400">n = 76 SURVEY</span>
                         </div>
+                        <h3 class="font-display text-xl font-bold text-white leading-snug">
+                            Soil Pollution Due to Heavy Metal Wastage
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Environmental impact study analyzing Pb, Cd, Hg, and As accumulation across Indian agricultural soils. Evaluated a 76-respondent field survey highlighting <strong>68.4% nutrient depletion</strong>, <strong>64.5% structural disruption</strong>, and phytoremediation solutions.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                        <span class="text-emerald-400">Heavy Metal Remediation</span>
+                        <button type="button" onclick="openDrawer('project', 'hs202')" class="font-bold text-white hover:text-emerald-300">Inspect &gt;</button>
+                    </div>
+                </article>
 
-                        <button type="button" onclick="openDrawer('project', 'cp301')" class="w-full py-2 rounded-xl bg-white/5 border border-white/10 hover:border-sky-400 font-mono text-[11px] font-semibold text-sky-300 transition-colors">
-                            Inspect Telemetry &gt;
-                        </button>
-                    </article>
-
-                    <!-- Card B: Research & Human Studies -->
-                    <article id="research" class="gloss-card rounded-3xl p-5 flex flex-col justify-between space-y-4 scroll-mt-24">
-                        <div class="space-y-3">
-                            <h3 class="font-display text-base font-bold text-white">Research &amp; Human Studies</h3>
-                            <div class="space-y-2">
-                                <button type="button" onclick="openDrawer('project', 'hs202')" class="w-full text-left p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emerald-400/50 flex items-center justify-between gap-2 transition-colors">
-                                    <div class="flex items-center gap-2 min-w-0">
-                                        <i data-lucide="flask-conical" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-                                        <span class="text-xs font-medium text-slate-200 truncate">Soil Heavy Metals (HS202)</span>
-                                    </div>
-                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                </button>
-
-                                <button type="button" onclick="openDrawer('project', 'hs506')" class="w-full text-left p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-amber-300/50 flex items-center justify-between gap-2 transition-colors">
-                                    <div class="flex items-center gap-2 min-w-0">
-                                        <i data-lucide="brain" class="w-4 h-4 text-amber-300 shrink-0"></i>
-                                        <span class="text-xs font-medium text-slate-200 truncate">Cognitive Profanity (HS506)</span>
-                                    </div>
-                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                </button>
-
-                                <button type="button" onclick="openDrawer('project', 'barrel')" class="w-full text-left p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-400/50 flex items-center justify-between gap-2 transition-colors">
-                                    <div class="flex items-center gap-2 min-w-0">
-                                        <i data-lucide="shield" class="w-4 h-4 text-sky-400 shrink-0"></i>
-                                        <span class="text-xs font-medium text-slate-200 truncate">Ballistic Hoop Stress Poster</span>
-                                    </div>
-                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-                                </button>
-                            </div>
+                <!-- PROJECT 05 -->
+                <article class="gloss-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/35 text-sky-300 font-bold">PROJECT 05 · HS506</span>
+                            <span class="text-slate-400">MAR 2026</span>
                         </div>
-                        <span class="font-mono text-[10px] text-slate-400">IIT Ropar Coursework &amp; Symposia</span>
-                    </article>
-
-                    <!-- Card C: Original Screenplay (Parchment Script Card) -->
-                    <article id="screenplay" class="gloss-card rounded-3xl p-5 flex flex-col justify-between space-y-4 scroll-mt-24">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between">
-                                <h3 class="font-display text-base font-bold text-white">Original Screenplay</h3>
-                                <span class="font-mono text-[10px] text-amber-300">15 PAGES</span>
-                            </div>
-
-                            <!-- Warm Parchment Script Excerpt Sheet -->
-                            <div class="rounded-2xl bg-[#F5EFE6] text-slate-900 p-3.5 shadow-inner border border-amber-200/60 space-y-1">
-                                <div class="font-display font-extrabold text-xs text-slate-950">Vijayawada Crime-Thriller Script</div>
-                                <p class="font-mono text-[10px] text-slate-700 leading-relaxed">
-                                    Novel-style bilingual Telugu-English ("Tenglish") crime thriller unfolding along the Krishna River and urban Vijayawada.
-                                </p>
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="openDrawer('project', 'screenplay')" class="w-full py-2 rounded-xl bg-white/5 border border-white/10 hover:border-amber-300 font-mono text-[11px] font-semibold text-amber-200 transition-colors">
-                            Read Script Notes &gt;
-                        </button>
-                    </article>
-
-                    <!-- Card D: Verified Credentials 2x2 Mini-Tiles -->
-                    <article id="credentials" class="gloss-card rounded-3xl p-5 flex flex-col justify-between space-y-4 scroll-mt-24">
-                        <div class="space-y-3">
-                            <h3 class="font-display text-base font-bold text-white">Verified Credentials</h3>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="openDrawer('cert', 'samsung')" class="text-left p-2.5 rounded-xl bg-white/[0.04] border border-amber-300/30 hover:border-amber-300 transition-colors">
-                                    <div class="flex items-center gap-1.5 text-amber-300 font-semibold text-[11px]">
-                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 shrink-0"></i>
-                                        <span class="truncate">Samsung</span>
-                                    </div>
-                                    <span class="text-[10px] text-slate-400 block mt-0.5 truncate">Members Star</span>
-                                </button>
-
-                                <button type="button" onclick="openDrawer('cert', 'dgca')" class="text-left p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-sky-400 transition-colors">
-                                    <div class="flex items-center gap-1.5 text-sky-300 font-semibold text-[11px]">
-                                        <i data-lucide="plane" class="w-3.5 h-3.5 shrink-0"></i>
-                                        <span class="truncate">DGCA</span>
-                                    </div>
-                                    <span class="text-[10px] text-slate-400 block mt-0.5 truncate">Drone Pilot</span>
-                                </button>
-
-                                <button type="button" onclick="openDrawer('cert', 'googleai')" class="text-left p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-emerald-400 transition-colors">
-                                    <div class="flex items-center gap-1.5 text-emerald-300 font-semibold text-[11px]">
-                                        <i data-lucide="cpu" class="w-3.5 h-3.5 shrink-0"></i>
-                                        <span class="truncate">Google</span>
-                                    </div>
-                                    <span class="text-[10px] text-slate-400 block mt-0.5 truncate">AI Agents</span>
-                                </button>
-
-                                <button type="button" onclick="openDrawer('cert', 'jarurat')" class="text-left p-2.5 rounded-xl bg-white/[0.04] border border-white/10 hover:border-rose-400 transition-colors">
-                                    <div class="flex items-center gap-1.5 text-rose-300 font-semibold text-[11px]">
-                                        <i data-lucide="award" class="w-3.5 h-3.5 shrink-0"></i>
-                                        <span class="truncate">Jarurat</span>
-                                    </div>
-                                    <span class="text-[10px] text-slate-400 block mt-0.5 truncate">PR (190 Hrs)</span>
-                                </button>
-                            </div>
-                        </div>
-                        <span class="font-mono text-[10px] text-slate-400">Tap any badge to verify</span>
-                    </article>
-
-                </div>
+                        <h3 class="font-display text-xl font-bold text-white leading-snug">
+                            Neurological &amp; Emotional Mechanisms of Profanity
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Cognitive-linguistic research contrasting cortical language centers with subcortical limbic-basal ganglia pathways, supported by empirical survey data on L1 (native) vs. L2 bilingual emotional resonance.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs">
+                        <span class="text-sky-300">Cognitive Neuroscience</span>
+                        <button type="button" onclick="openDrawer('project', 'hs506')" class="font-bold text-white hover:text-sky-300">Inspect &gt;</button>
+                    </div>
+                </article>
 
             </div>
         </section>
 
-        <!-- ==================== EXPERIENCE, LEADERSHIP & TECHNICAL STACK ==================== -->
-        <section id="experience" class="scroll-mt-24 space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Experience &amp; Governance</h2>
-                <span class="font-mono text-xs text-slate-400">Industry Internships &amp; IIT Ropar Leadership</span>
+        <!-- ==================== SECTION 02: CREATIVITY & STORYTELLING (SEPARATE SECTION) ==================== -->
+        <section id="creativity" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-white/10 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-300">02 // CREATIVITY &amp; STORYTELLING</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Screenwriting &amp; Visual Narratives</h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">Original Bilingual Fiction · Telugu &amp; English</span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="gloss-card rounded-2xl p-5 space-y-1.5">
-                    <span class="font-mono text-[10px] font-bold text-emerald-400">DEC 2026 – PRESENT · SAMSUNG INDIA</span>
-                    <h3 class="font-display font-bold text-base text-white">Samsung Members Star</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Selected as an official Samsung Members Star to lead community tech discussions, device insights, and creator initiatives.</p>
-                </div>
+            <div class="gloss-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs">
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/40 text-amber-200 font-bold">CRIME THRILLER SCREENPLAY</span>
+                        <span class="text-slate-400">15 PAGES · OCT 2026</span>
+                    </div>
 
-                <div class="gloss-card rounded-2xl p-5 space-y-1.5">
-                    <span class="font-mono text-[10px] font-bold text-amber-300">MAY – JUN 2025 · BHEL, HYDERABAD</span>
-                    <h3 class="font-display font-bold text-base text-white">Industrial Engineering Intern</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Analyzed heavy manufacturing shop-floor workflows, machining sequencing, and production bottlenecks.</p>
-                </div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">
+                        Vijayawada Crime-Thriller Screenplay
+                    </h3>
 
-                <div class="gloss-card rounded-2xl p-5 space-y-1.5">
-                    <span class="font-mono text-[10px] font-bold text-sky-400">SEP – NOV 2026 · 190 HOURS</span>
-                    <h3 class="font-display font-bold text-base text-white">Media &amp; PR Intern · Jarurat Care</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Led social media outreach, Twitter/X content calendars, and GI Cancer awareness campaigns (CERT-945CB75A).</p>
-                </div>
-
-                <div class="gloss-card rounded-2xl p-5 space-y-1.5">
-                    <span class="font-mono text-[10px] font-bold text-emerald-400">NOV 2026 – PRESENT · ACTIVE</span>
-                    <h3 class="font-display font-bold text-base text-white">Communications &amp; Outreach Intern</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Pledge India Foundation — driving donor mobilization campaigns and public communications for social impact initiatives.</p>
-                </div>
-
-                <div class="gloss-card rounded-2xl p-5 space-y-1.5">
-                    <span class="font-mono text-[10px] font-bold text-amber-300">2024 – 2025 · IIT ROPAR</span>
-                    <h3 class="font-display font-bold text-base text-white">General Secretary — TCA</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Telugu Cultural Association, IIT Ropar — directed campus cultural festivals, event logistics, and student engagement.</p>
-                </div>
-
-                <div class="gloss-card rounded-2xl p-5 space-y-1.5">
-                    <span class="font-mono text-[10px] font-bold text-sky-400">COURSEWORK &amp; LAB STACK</span>
-                    <h3 class="font-display font-bold text-base text-white">Hostel Rep &amp; Engineering Tools</h3>
-                    <p class="text-xs text-slate-400 leading-relaxed">Hostel Representative, ISP 55 · ME549 Additive Mfg, ME561 Welding, AutoCAD, Electroplating, Pack Aluminizing, XRD, Arduino, R Studio, Python.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== DIRECT CONTACT SECTION ==================== -->
-        <section id="contact" class="scroll-mt-24 gloss-card rounded-3xl p-6 sm:p-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-5 space-y-3">
-                    <span class="font-mono text-xs font-bold text-amber-300 uppercase tracking-wider">Direct Contact</span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Get In Touch</h2>
-                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Open to Mechanical Engineering roles, surface metallurgy &amp; hardware research collaborations, and media/creative inquiries.
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        An original 15-page novel-style crime thriller script set along the Krishna River and urban corridors of Vijayawada. Written in natural, grounded <strong class="text-amber-200">Telugu-English ("Tenglish")</strong> dialogue paired with cinematic English scene direction, exploring power, loyalty, and investigative tension.
                     </p>
-                    <div class="font-mono text-xs space-y-1.5 pt-2 text-slate-300">
-                        <div><span class="text-sky-400">Academic:</span> 2022meb1303@iitrpr.ac.in</div>
-                        <div><span class="text-amber-300">Personal:</span> vijay.badugu05@gmail.com</div>
+
+                    <div class="pt-2">
+                        <button type="button" onclick="openDrawer('project', 'screenplay')" class="gold-btn inline-flex items-center gap-2 px-5 py-3 rounded-xl text-slate-950 font-display text-xs font-bold">
+                            <span>Read Script Notes &amp; Structure</span>
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
 
-                <form onsubmit="handleDispatchSubmit(event)" class="lg:col-span-7 space-y-3.5 text-xs">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Warm Parchment Script Excerpt Preview -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-[#F6F0E6] text-slate-900 p-6 shadow-2xl border border-amber-200/80 space-y-3">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 border-b border-slate-300 pb-2">
+                            <span>DRAFT 01 // SCENE EXCERPT</span>
+                            <span>VIJAYAWADA, AP</span>
+                        </div>
+                        <div class="font-mono text-xs font-bold text-slate-950">
+                            EXT. PRAKASAM BARRAGE ACCESS ROAD – NIGHT
+                        </div>
+                        <p class="font-mono text-xs text-slate-700 leading-relaxed">
+                            River mist drifts under amber sodium lamps. A parked sedan idles near the canal bund—headlights off, engine humming low.
+                        </p>
+                        <p class="font-mono text-xs text-slate-800 italic">
+                            "Matter simple ga ledu anna... okka mistake jarigina, entire city lo news spread avuthundi."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 03: EXPERIENCE & LEADERSHIP ==================== -->
+        <section id="experience" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-white/10 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-300">03 // EXPERIENCE &amp; LEADERSHIP</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Industry, Operations &amp; Campus Governance</h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">IIT Ropar &amp; Industry</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="gloss-card rounded-2xl p-6 space-y-2">
+                    <span class="font-mono text-[11px] font-bold text-emerald-400">DEC 2026 – PRESENT · AMBASSADOR</span>
+                    <h3 class="font-display font-bold text-lg text-white">Samsung Members Star</h3>
+                    <p class="font-mono text-xs text-amber-300">Samsung India</p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">Selected as an official Samsung Members Star to lead community tech discussions, device insights, and creator initiatives.</p>
+                </div>
+
+                <div class="gloss-card rounded-2xl p-6 space-y-2">
+                    <span class="font-mono text-[11px] font-bold text-amber-300">MAY – JUN 2025 · INDUSTRIAL</span>
+                    <h3 class="font-display font-bold text-lg text-white">Industrial Engineering Intern</h3>
+                    <p class="font-mono text-xs text-sky-300">Bharat Heavy Electricals Limited (BHEL), Hyderabad</p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">Analyzed heavy manufacturing shop-floor workflows, machining sequencing, and production bottlenecks.</p>
+                </div>
+
+                <div class="gloss-card rounded-2xl p-6 space-y-2">
+                    <span class="font-mono text-[11px] font-bold text-sky-300">SEP – NOV 2026 · 190 HOURS</span>
+                    <h3 class="font-display font-bold text-lg text-white">Media &amp; PR Intern</h3>
+                    <p class="font-mono text-xs text-amber-300">Jarurat Care Foundation (CERT-945CB75A)</p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">Led social media outreach, Twitter/X content calendars, and GI Cancer awareness campaigns.</p>
+                </div>
+
+                <div class="gloss-card rounded-2xl p-6 space-y-2">
+                    <span class="font-mono text-[11px] font-bold text-emerald-400">NOV 2026 – PRESENT · ACTIVE</span>
+                    <h3 class="font-display font-bold text-lg text-white">Communications &amp; Outreach Intern</h3>
+                    <p class="font-mono text-xs text-sky-300">Pledge India Foundation</p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">Driving donor mobilization campaigns and public communications for social impact initiatives.</p>
+                </div>
+
+                <div class="gloss-card rounded-2xl p-6 space-y-2">
+                    <span class="font-mono text-[11px] font-bold text-amber-300">2024 – 2025 · IIT ROPAR</span>
+                    <h3 class="font-display font-bold text-lg text-white">General Secretary — TCA</h3>
+                    <p class="font-mono text-xs text-sky-300">Telugu Cultural Association, IIT Ropar</p>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">Directed campus cultural festivals, event logistics, and student community engagement.</p>
+                </div>
+
+                <div class="gloss-card rounded-2xl p-6 space-y-2">
+                    <span class="font-mono text-[11px] font-bold text-sky-300">GOVERNANCE &amp; LAB STACK</span>
+                    <h3 class="font-display font-bold text-lg text-white">Hostel Rep &amp; Engineering Tools</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed pt-1">Hostel Representative (IIT Ropar), ISP 55 · ME549 Additive Mfg, ME561 Welding, AutoCAD, Electroplating, Pack Aluminizing, XRD, Arduino, R Studio, Python.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 04: SEPARATE VERIFIED CREDENTIALS SECTION ==================== -->
+        <section id="credentials" class="scroll-mt-24 space-y-8">
+            <div class="border-b border-white/10 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-300">04 // VERIFIED CREDENTIALS &amp; HONORS</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1.5">Certifications &amp; Recognitions</h2>
+                </div>
+                <span class="font-mono text-xs text-slate-400">Select any credential card to inspect verification details</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <button type="button" onclick="openDrawer('cert', 'samsung')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5 border-amber-300/35">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-emerald-400 font-bold">DEC 2026 · SELECTED</span>
+                        <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Samsung Members Star</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Official Community Ambassador · Samsung India (Team Samsung Members)</p>
+                </button>
+
+                <button type="button" onclick="openDrawer('cert', 'dgca')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-sky-300 font-bold">AVIATION // UAV</span>
+                        <i data-lucide="plane" class="w-4 h-4 text-sky-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">DGCA Certified Drone Pilot Training</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">FlyQVision in association with IIT Bombay</p>
+                </button>
+
+                <button type="button" onclick="openDrawer('cert', 'googleai')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-amber-300 font-bold">AI CAPSTONE</span>
+                        <i data-lucide="cpu" class="w-4 h-4 text-amber-300"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Google AI Agents Intensive</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Google &amp; Kaggle · 5-Day Autonomous Agents Intensive</p>
+                </button>
+
+                <button type="button" onclick="openDrawer('cert', 'jarurat')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-emerald-400 font-bold">CERT-945CB75A</span>
+                        <i data-lucide="award" class="w-4 h-4 text-emerald-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Public Relations Internship (190 Hrs)</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Jarurat Care Foundation · Social Outreach &amp; Media</p>
+                </button>
+
+                <button type="button" onclick="openDrawer('cert', 'mygov')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-amber-300 font-bold">GOVT OF INDIA</span>
+                        <i data-lucide="shield-check" class="w-4 h-4 text-amber-300"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">Consumer Awareness ("Jago Grahak Jago")</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Department of Consumer Affairs &amp; MyGov</p>
+                </button>
+
+                <button type="button" onclick="openDrawer('cert', 'isp55')" class="text-left gloss-card rounded-2xl p-6 space-y-2.5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-sky-300 font-bold">07/01/2026</span>
+                        <i data-lucide="badge-check" class="w-4 h-4 text-sky-400"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white">ISP 55 First Trainings Contest Webinar</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">Internshala Student Partner Team</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 05: DIRECT CONTACT ==================== -->
+        <section id="contact" class="scroll-mt-24 gloss-card rounded-3xl p-6 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="font-mono text-xs font-bold uppercase tracking-widest text-amber-300">05 // DIRECT CONTACT</span>
+                    <h2 class="font-display text-3xl font-bold text-white">Get In Touch</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Available for Mechanical Engineering roles, surface metallurgy &amp; hardware research collaborations, and media/creative inquiries.
+                    </p>
+                    <div class="font-mono text-xs space-y-2 pt-2 text-slate-300">
+                        <div><span class="text-sky-400 font-bold">Academic:</span> 2022meb1303@iitrpr.ac.in</div>
+                        <div><span class="text-amber-300 font-bold">Personal:</span> vijay.badugu05@gmail.com</div>
+                        <div><span class="text-emerald-400 font-bold">Locations:</span> Rupnagar, Punjab · Vijayawada, AP</div>
+                    </div>
+                </div>
+
+                <form onsubmit="handleDispatchSubmit(event)" class="lg:col-span-7 space-y-4 text-xs">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="recipientSelect" class="block font-mono text-[10px] text-slate-400 uppercase mb-1">Target Inbox</label>
-                            <select id="recipientSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100 font-mono">
+                            <label for="recipientSelect" class="block font-mono text-[10px] text-slate-400 uppercase mb-1.5">Target Inbox</label>
+                            <select id="recipientSelect" class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100 font-mono">
                                 <option value="2022meb1303@iitrpr.ac.in" class="bg-slate-900">2022meb1303@iitrpr.ac.in (Academic)</option>
                                 <option value="vijay.badugu05@gmail.com" class="bg-slate-900">vijay.badugu05@gmail.com (Personal)</option>
                             </select>
                         </div>
                         <div>
-                            <label for="senderName" class="block font-mono text-[10px] text-slate-400 uppercase mb-1">Your Name / Organization</label>
-                            <input id="senderName" type="text" required placeholder="e.g., Dr. Sharma / Hiring Team" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100">
+                            <label for="senderName" class="block font-mono text-[10px] text-slate-400 uppercase mb-1.5">Your Name / Organization</label>
+                            <input id="senderName" type="text" required placeholder="e.g., Dr. Sharma / Hiring Team" class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100">
                         </div>
                     </div>
                     <div>
-                        <label for="messageSubject" class="block font-mono text-[10px] text-slate-400 uppercase mb-1">Subject</label>
-                        <input id="messageSubject" type="text" required placeholder="Mechanical Engineering Role / Research Collaboration" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100">
+                        <label for="messageSubject" class="block font-mono text-[10px] text-slate-400 uppercase mb-1.5">Subject</label>
+                        <input id="messageSubject" type="text" required placeholder="Mechanical Engineering Role / Research Collaboration" class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100">
                     </div>
                     <div>
-                        <label for="messageBody" class="block font-mono text-[10px] text-slate-400 uppercase mb-1">Message</label>
-                        <textarea id="messageBody" rows="3" required placeholder="Hello Vijay, I reviewed your portfolio..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100 resize-none"></textarea>
+                        <label for="messageBody" class="block font-mono text-[10px] text-slate-400 uppercase mb-1.5">Message</label>
+                        <textarea id="messageBody" rows="3" required placeholder="Hello Vijay, I reviewed your portfolio..." class="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-slate-100 resize-none"></textarea>
                     </div>
                     <div class="flex items-center justify-between gap-3">
                         <span id="dispatchFeedback" class="font-mono text-emerald-400"></span>
-                        <button type="submit" class="warm-cta inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-slate-950 font-display text-xs font-bold">
+                        <button type="submit" class="gold-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl text-slate-950 font-display text-xs font-bold">
                             <i data-lucide="send" class="w-3.5 h-3.5"></i>
                             <span>Launch Email Draft</span>
                         </button>
@@ -680,8 +785,8 @@
         </section>
 
         <!-- ==================== FOOTER ==================== -->
-        <footer class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-slate-500">
-            <span class="text-slate-300 font-semibold">Vijay Badugu Portfolio · Mechanical Engineer · IIT Ropar (2022MEB1303)</span>
+        <footer class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-400">
+            <span class="text-slate-200 font-semibold">Vijay Badugu Portfolio · Mechanical Engineer · IIT Ropar (2022MEB1303)</span>
             <div class="flex items-center gap-3">
                 <a href="mailto:2022meb1303@iitrpr.ac.in" class="hover:text-sky-400">2022meb1303@iitrpr.ac.in</a>
                 <span>·</span>
@@ -691,9 +796,9 @@
 
     </main>
 
-    <!-- ==================== SLIDE-OVER VERIFICATION & PROJECT DRAWER ==================== -->
-    <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden"></div>
-    <aside id="detailDrawer" aria-modal="true" role="dialog" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-[#0E131E]/95 backdrop-blur-2xl border-l border-white/15 shadow-2xl translate-x-full flex flex-col">
+    <!-- ==================== SLIDE-OVER DOSSIER DRAWER ==================== -->
+    <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden"></div>
+    <aside id="detailDrawer" aria-modal="true" role="dialog" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-[#0D111A]/95 backdrop-blur-2xl border-l border-amber-300/25 shadow-2xl translate-x-full flex flex-col">
         <div class="p-6 border-b border-white/10 flex items-center justify-between gap-4">
             <div>
                 <span id="drawerTag" class="font-mono text-[11px] uppercase tracking-wider text-amber-300 font-bold">DOSSIER</span>
@@ -706,7 +811,7 @@
         <div id="drawerBody" class="p-6 overflow-y-auto space-y-4 text-sm leading-relaxed text-slate-300 flex-1"></div>
         <div class="p-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-slate-400">
             <span>Vijay Badugu · 2022MEB1303</span>
-            <button type="button" onclick="closeDrawer()" class="warm-cta px-4 py-2 rounded-xl text-slate-950 font-bold">Close</button>
+            <button type="button" onclick="closeDrawer()" class="gold-btn px-4 py-2 rounded-xl text-slate-950 font-bold">Close</button>
         </div>
     </aside>
 
@@ -716,16 +821,16 @@
         <span id="toastText">Copied to clipboard</span>
     </div>
 
-    <!-- ==================== INTERACTIVE GLOSS & TELEMETRY SCRIPT ==================== -->
+    <!-- ==================== LIVE 3D SIMULATIONS & INTERACTION SCRIPT ==================== -->
     <script>
         if (window.lucide) lucide.createIcons();
 
-        // Mobile Navigation Toggle
+        // Mobile Menu Toggle
         const mobileMenu = document.getElementById('mobileMenu');
         document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
         document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-        // Cursor-Tracked Specular Glass Sheen
+        // Cursor-Tracked Specular Gold Spotlight
         window.addEventListener('mousemove', e => {
             const card = e.target && e.target.closest ? e.target.closest('.gloss-card') : null;
             if (card) {
@@ -735,86 +840,388 @@
             }
         }, { passive: true });
 
-        // Interactive Cutaway Layer Readout
-        const cutawayLayers = {
-            beta: 'β-NiAl Outer Coating: Synthesized via HTLA pack cementation (~1000°C, 15/81/4 wt.% Al/Al₂O₃/NH₄Cl). Forms dense α-Al₂O₃ protective scale.',
-            gamma: "γ'-Ni₃Al Intermetallic: Secondary aluminum reservoir sublayer confirmed via Cu-Kα XRD, sustaining elevated-temperature strength.",
-            nickel: 'Ni Interlayer (50–80 μm): Watts-bath electroplated barrier (1 V, 0.016 A, ~0.051 mg/min) preventing brittle Fe-Al intermetallic formation.',
-            steel: 'Steel Substrate: Baseline Vickers microhardness measured at 128.67 HV 0.5 across 6 indentations prior to duplex treatment.'
-        };
-        function inspectCutaway(key) {
-            document.getElementById('cutawayReadout').textContent = cutawayLayers[key] || '';
+        /* ============================================================================
+           SIMULATION 1: 4.5-SECOND 3D GUN BARREL BALLISTIC FIRING & DUPLEX COATING DEMO
+           ============================================================================ */
+        const bCanvas = document.getElementById('barrelSimCanvas');
+        const bCtx = bCanvas.getContext('2d');
+        let barrelDuplexCoated = true;
+        let barrelCycleStart = performance.now();
+        const BARREL_CYCLE_MS = 4500;
+
+        function toggleBarrelMode() {
+            barrelDuplexCoated = !barrelDuplexCoated;
+            const btn = document.getElementById('barrelModeBtn');
+            btn.textContent = barrelDuplexCoated ? 'Mode: Duplex Ni/β-NiAl' : 'Mode: Uncoated Steel';
+            btn.className = barrelDuplexCoated
+                ? 'px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-300/50 text-amber-200 text-[11px] font-bold'
+                : 'px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] font-bold';
+            triggerBarrelCycle();
+        }
+        function triggerBarrelCycle() {
+            barrelCycleStart = performance.now();
         }
 
-        // Interactive Thermal Regime Slider
-        function updateBentoThermal(val) {
-            const t = parseInt(val, 10);
-            const badge = document.getElementById('cutawayTempBadge');
-            const label = document.getElementById('bentoTempLabel');
-            if (t < 650) {
-                badge.textContent = `BASELINE ${t}°C`;
-                label.textContent = `${t} °C · Watts Ni + α-Fe`;
-            } else if (t < 950) {
-                badge.textContent = `LTHA ${t}°C`;
-                label.textContent = `${t} °C · δ-Ni₂Al₃ + β-NiAl`;
+        function drawBarrelSim(now) {
+            const elapsed = (now - barrelCycleStart) % BARREL_CYCLE_MS;
+            const p = elapsed / BARREL_CYCLE_MS; // 0.0 -> 1.0 over 4.5s
+
+            bCtx.clearRect(0, 0, bCanvas.width, bCanvas.height);
+
+            // Subtle blueprint grid
+            bCtx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+            bCtx.lineWidth = 1;
+            for (let gx = 0; gx < 660; gx += 22) { bCtx.beginPath(); bCtx.moveTo(gx, 0); bCtx.lineTo(gx, 270); bCtx.stroke(); }
+            for (let gy = 0; gy < 270; gy += 22) { bCtx.beginPath(); bCtx.moveTo(0, gy); bCtx.lineTo(660, gy); bCtx.stroke(); }
+
+            // Calculate thermal pulse intensity (peaks during firing 0.15 -> 0.55)
+            let heat = 0;
+            if (p < 0.35) heat = Math.min(1, p / 0.25);
+            else if (p < 0.75) heat = Math.max(0, 1 - (p - 0.35) / 0.4);
+
+            // Update telemetry labels dynamically
+            const stageEl = document.getElementById('barrelStageText');
+            const barrierEl = document.getElementById('barrelBarrierText');
+            const coreEl = document.getElementById('barrelCoreText');
+            if (p < 0.32) {
+                stageEl.textContent = '01 // Firing Flash (~1000°C)';
+            } else if (p < 0.72) {
+                stageEl.textContent = '02 // Thermal Diffusion Check';
             } else {
-                badge.textContent = `HTLA ~${t}°C`;
-                label.textContent = `${t} °C · β-NiAl + γ'-Ni₃Al`;
+                stageEl.textContent = '03 // Post-Shot Bore Recovery';
+            }
+
+            if (barrelDuplexCoated) {
+                barrierEl.textContent = heat > 0.2 ? 'α-Al₂O₃ + Ni Shield Active' : 'β-NiAl / γ'-Ni₃Al Ready';
+                barrierEl.className = 'text-emerald-400 font-bold';
+                coreEl.textContent = '128.67 HV Intact (0% Spall)';
+                coreEl.className = 'text-sky-300 font-bold';
+            } else {
+                barrierEl.textContent = heat > 0.2 ? 'NO BARRIER — Direct Heat!' : 'Exposed AISI 4140 Bore';
+                barrierEl.className = 'text-rose-400 font-bold';
+                coreEl.textContent = heat > 0.2 ? 'Thermal Softening / Pitting' : 'Accelerated Bore Wear';
+                coreEl.className = 'text-rose-300 font-bold';
+            }
+
+            // Draw 3D Cutaway Cylinder (Angled Isometric Perspective)
+            bCtx.save();
+            bCtx.translate(310, 142);
+            bCtx.rotate(-0.34); // ~ -19.5 deg isometric tilt
+
+            // 1. Outer Steel Substrate Sleeve (3D Shaded Cylinder)
+            const steelGrad = bCtx.createLinearGradient(0, -54, 0, 54);
+            steelGrad.addColorStop(0, '#64748B');
+            steelGrad.addColorStop(0.35, '#1E293B');
+            steelGrad.addColorStop(0.75, '#0F172A');
+            steelGrad.addColorStop(1, '#334155');
+            bCtx.fillStyle = steelGrad;
+            bCtx.strokeStyle = '#38BDF8';
+            bCtx.lineWidth = 1.4;
+            bCtx.beginPath();
+            bCtx.roundRect(-170, -52, 340, 104, 12);
+            bCtx.fill();
+            bCtx.stroke();
+
+            if (barrelDuplexCoated) {
+                // 2. Watts-Bath Ni Interlayer (50-80 um Cyan Metallic Band)
+                const niGrad = bCtx.createLinearGradient(0, -42, 0, 42);
+                niGrad.addColorStop(0, '#7DD3FC');
+                niGrad.addColorStop(0.5, '#0284C7');
+                niGrad.addColorStop(1, '#0369A1');
+                bCtx.fillStyle = niGrad;
+                bCtx.fillRect(-135, -41, 275, 82);
+
+                // 3. Gamma-Prime Ni3Al Sublayer
+                bCtx.fillStyle = '#334155';
+                bCtx.fillRect(-105, -35, 225, 70);
+
+                // 4. Outer/Inner Beta-NiAl Gold Coating Shell (Glows warmly under heat)
+                const goldGrad = bCtx.createLinearGradient(0, -31, 0, 31);
+                goldGrad.addColorStop(0, heat > 0.15 ? '#FEF08A' : '#FBBF24');
+                goldGrad.addColorStop(0.5, '#D97706');
+                goldGrad.addColorStop(1, '#92400E');
+                bCtx.fillStyle = goldGrad;
+                if (heat > 0.15) {
+                    bCtx.shadowColor = 'rgba(251, 191, 36, 0.85)';
+                    bCtx.shadowBlur = 18 * heat;
+                }
+                bCtx.fillRect(-75, -30, 175, 60);
+                bCtx.shadowBlur = 0;
+            }
+
+            // 5. Inner Hollow Bore Channel
+            bCtx.fillStyle = '#04060B';
+            bCtx.fillRect(-172, -21, 344, 42);
+
+            // 3D Elliptical Front Muzzle Rim (Showing Wall Thickness)
+            bCtx.fillStyle = '#1E293B';
+            bCtx.strokeStyle = '#7DD3FC';
+            bCtx.lineWidth = 1.6;
+            bCtx.beginPath();
+            bCtx.ellipse(-170, 0, 14, 52, 0, 0, Math.PI * 2);
+            bCtx.fill();
+            bCtx.stroke();
+
+            bCtx.fillStyle = '#030508';
+            bCtx.beginPath();
+            bCtx.ellipse(-170, 0, 7, 21, 0, 0, Math.PI * 2);
+            bCtx.fill();
+            bCtx.stroke();
+
+            // 6. Animated Projectile & ~1000°C Propellant Gas Plume (0.0 -> 0.45)
+            if (p < 0.48) {
+                const projProgress = p / 0.48;
+                const px = 150 - projProgress * 350;
+
+                // Propellant hot gas trail inside bore
+                const flameGrad = bCtx.createLinearGradient(px, 0, Math.min(165, px + 140), 0);
+                flameGrad.addColorStop(0, 'rgba(254, 240, 138, 0.95)');
+                flameGrad.addColorStop(0.45, 'rgba(245, 158, 11, 0.75)');
+                flameGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                bCtx.fillStyle = flameGrad;
+                bCtx.fillRect(px, -18, Math.min(165 - px, 140), 36);
+
+                // Copper-jacketed projectile
+                bCtx.fillStyle = '#FDBA74';
+                bCtx.beginPath();
+                bCtx.moveTo(px - 18, 0);
+                bCtx.lineTo(px - 4, -11);
+                bCtx.lineTo(px + 14, -11);
+                bCtx.lineTo(px + 14, 11);
+                bCtx.lineTo(px - 4, 11);
+                bCtx.closePath();
+                bCtx.fill();
+            }
+
+            // If Uncoated Steel, show red thermal penetration & micro-cracks on inner bore wall
+            if (!barrelDuplexCoated && heat > 0.1) {
+                bCtx.fillStyle = `rgba(244, 63, 94, ${0.55 * heat})`;
+                bCtx.fillRect(-150, -34, 300, 13);
+                bCtx.fillRect(-150, 21, 300, 13);
+            }
+
+            bCtx.restore();
+
+            // Crisp Callout Labels on Canvas
+            bCtx.font = '700 11px "Inter", sans-serif';
+            bCtx.fillStyle = '#FDE68A';
+            bCtx.fillText(barrelDuplexCoated ? 'OUTER β-NiAl COATING (~1000°C)' : 'UNCOATED BORE WALL (EXPOSED)', 24, 28);
+
+            bCtx.fillStyle = '#7DD3FC';
+            bCtx.fillText('Ni INTERLAYER (50–80 μm)', 24, 46);
+
+            bCtx.fillStyle = '#CBD5E1';
+            bCtx.fillText('STEEL SUBSTRATE (128.67 HV 0.5)', 430, 252);
+
+            requestAnimationFrame(drawBarrelSim);
+        }
+        requestAnimationFrame(drawBarrelSim);
+
+        /* ============================================================================
+           SIMULATION 2: 4.5-SECOND 3D IONIZATION AIR LATTICE & PARTICLE CAPTURE DEMO
+           ============================================================================ */
+        const aCanvas = document.getElementById('airSimCanvas');
+        const aCtx = aCanvas.getContext('2d');
+        let hvEnabled = true;
+        let airParticles = [];
+
+        function resetAirParticles() {
+            airParticles = [];
+            for (let i = 0; i < 42; i++) {
+                airParticles.push({
+                    x: Math.random() * 280,
+                    y: 35 + Math.random() * 200,
+                    vx: 1.7 + Math.random() * 1.1,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    r: 2.2 + Math.random() * 2.2,
+                    trapped: false,
+                    cleaned: false,
+                    captureTargetY: 55 + Math.random() * 160
+                });
             }
         }
+        resetAirParticles();
 
-        // Specification & Verification Drawer Database
+        function toggleHvPower() {
+            hvEnabled = !hvEnabled;
+            const btn = document.getElementById('hvPowerBtn');
+            btn.textContent = hvEnabled ? 'HV 8.5 kV: ON' : 'HV 8.5 kV: OFF';
+            btn.className = hvEnabled
+                ? 'px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-[11px] font-bold'
+                : 'px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] font-bold';
+            document.getElementById('hvStatusText').textContent = hvEnabled ? '7–10 kV Ionizing' : 'HV Disabled (Bypass)';
+            document.getElementById('interiorPmText').textContent = hvEnabled ? '56.3 µg/m³ (-40.97%)' : '91.8 µg/m³ (Unfiltered)';
+            document.getElementById('interiorPmText').className = hvEnabled ? 'text-emerald-400 font-bold' : 'text-rose-400 font-bold';
+        }
+
+        function drawAirSim(now) {
+            aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
+
+            // Background Grid
+            aCtx.strokeStyle = 'rgba(56, 189, 248, 0.05)';
+            aCtx.lineWidth = 1;
+            for (let gx = 0; gx < 660; gx += 22) { aCtx.beginPath(); aCtx.moveTo(gx, 0); aCtx.lineTo(gx, 270); aCtx.stroke(); }
+
+            // Zone Labels
+            aCtx.font = '700 10px "JetBrains Mono", monospace';
+            aCtx.fillStyle = '#FDBA74';
+            aCtx.fillText('EXTERIOR POLLUTED AIR (PM2.5 / PM10)', 24, 24);
+            aCtx.fillStyle = hvEnabled ? '#34D399' : '#FDA4AF';
+            aCtx.fillText(hvEnabled ? 'INTERIOR CLEAN AIRFLOW (-40.97% PM2.5)' : 'INTERIOR UNFILTERED AIRFLOW', 395, 24);
+
+            // 3D Isometric Pine Wood Jali Frame (Center X = 325)
+            const jx = 305;
+            // Wood Frame Outer 3D Box
+            aCtx.fillStyle = '#78350F';
+            aCtx.strokeStyle = '#FBBF24';
+            aCtx.lineWidth = 1.6;
+            aCtx.beginPath();
+            aCtx.roundRect(jx, 36, 44, 198, 6);
+            aCtx.fill();
+            aCtx.stroke();
+
+            // 30-Degree Inclined Pine Wood Slats inside Jali
+            aCtx.strokeStyle = '#F59E0B';
+            aCtx.lineWidth = 2.2;
+            for (let sy = 52; sy <= 216; sy += 18) {
+                aCtx.beginPath();
+                aCtx.moveTo(jx + 5, sy + 7);
+                aCtx.lineTo(jx + 39, sy - 5);
+                aCtx.stroke();
+            }
+
+            // Energized Stainless Steel Collector Mesh Glow
+            if (hvEnabled) {
+                const pulse = 0.45 + 0.35 * Math.sin(now * 0.008);
+                aCtx.strokeStyle = `rgba(56, 189, 248, ${pulse})`;
+                aCtx.lineWidth = 2.5;
+                aCtx.shadowColor = '#38BDF8';
+                aCtx.shadowBlur = 16;
+                aCtx.beginPath();
+                aCtx.moveTo(jx + 22, 40);
+                aCtx.lineTo(jx + 22, 230);
+                aCtx.stroke();
+                aCtx.shadowBlur = 0;
+            }
+
+            // Update & Render Airflow / Particulate Stream
+            for (let p of airParticles) {
+                if (!p.trapped) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    // When crossing the 7-10 kV Ionization Jali Lattice (jx to jx+44)
+                    if (p.x >= jx && p.x <= jx + 44 && !p.cleaned) {
+                        if (hvEnabled && Math.random() < 0.085) {
+                            // Electrostatic capture onto collector mesh!
+                            p.trapped = true;
+                            p.x = jx + 18 + Math.random() * 10;
+                            p.trapAlpha = 1.0;
+                        } else {
+                            p.cleaned = true;
+                            p.vy = -0.25; // Slight upward deflection from 30-deg louvers
+                        }
+                    }
+
+                    // Draw particle / clean air streak
+                    if (p.cleaned && hvEnabled) {
+                        // Crisp emerald-cyan clean airflow streamline
+                        aCtx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+                        aCtx.lineWidth = 1.8;
+                        aCtx.beginPath();
+                        aCtx.moveTo(p.x - 14, p.y + 3);
+                        aCtx.lineTo(p.x, p.y);
+                        aCtx.stroke();
+                    } else {
+                        // Amber-grey particulate matter dot
+                        aCtx.fillStyle = p.cleaned ? 'rgba(251, 113, 133, 0.75)' : 'rgba(253, 186, 116, 0.85)';
+                        aCtx.beginPath();
+                        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        aCtx.fill();
+                    }
+
+                    // Respawn on left intake when exiting right
+                    if (p.x > 650) {
+                        p.x = -10;
+                        p.y = 38 + Math.random() * 194;
+                        p.vy = (Math.random() - 0.5) * 0.35;
+                        p.cleaned = false;
+                    }
+                } else {
+                    // Spark & fade on collector mesh, then respawn at intake
+                    aCtx.fillStyle = `rgba(56, 189, 248, ${p.trapAlpha})`;
+                    aCtx.beginPath();
+                    aCtx.arc(p.x, p.y, p.r + 1.4, 0, Math.PI * 2);
+                    aCtx.fill();
+                    p.trapAlpha -= 0.035;
+                    if (p.trapAlpha <= 0) {
+                        p.trapped = false;
+                        p.cleaned = false;
+                        p.x = -10;
+                        p.y = 38 + Math.random() * 194;
+                        p.vy = (Math.random() - 0.5) * 0.35;
+                    }
+                }
+            }
+
+            requestAnimationFrame(drawAirSim);
+        }
+        requestAnimationFrame(drawAirSim);
+
+        /* ============================================================================
+           DOSSIER DRAWER, EMAIL COPY & FORM DISPATCH
+           ============================================================================ */
         const drawerDB = {
             project: {
                 cp302: {
-                    tag: 'CP302 & CP303 · CAPSTONE',
+                    tag: 'PROJECT 01 · CP302 & CP303 CAPSTONE',
                     title: 'Life Enhancement of Gun Barrel Using Surface Treatment Techniques',
                     html: `
-                        <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 font-mono text-xs space-y-1">
+                        <div class="p-4 rounded-2xl bg-white/[0.04] border border-amber-300/25 font-mono text-xs space-y-1">
                             <div><strong class="text-amber-300">Supervisors:</strong> Dr. Harpreet Singh (ME) &amp; Dr. Pratik K. Ray (MME), IIT Ropar</div>
                             <div><strong class="text-amber-300">Team:</strong> Vijay Badugu, Sugali Akash Naik, Sahil Bharadwaj, Aman Tadavi</div>
                         </div>
-                        <ul class="list-disc pl-5 space-y-1.5">
-                            <li><strong>Phase I — Watts-Bath Ni Electroplating (CP302):</strong> Mild steel baseline hardness (128.67 HV 0.5); optimized low-voltage deposition (1 V, 0.016 A, ~0.051 mg/min) for 50–80 μm diffusion barriers.</li>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Phase I — Watts-Bath Ni Electroplating (CP302):</strong> Mild steel baseline hardness measured at 128.67 HV 0.5; optimized low-voltage deposition (1 V, 0.016 A, ~0.051 mg/min) for 50–80 μm diffusion barriers.</li>
                             <li><strong>Phase II — Pack Cementation Aluminizing (CP303):</strong> HTLA aluminizing at ~1000 °C (4–6 hrs, 15/81/4 wt.% Al/Al₂O₃/NH₄Cl) on rectangular and hollow cylindrical coupons.</li>
                             <li><strong>XRD Confirmation:</strong> Verified protective β-NiAl and γ'-Ni₃Al intermetallic formation with superior uniformity on curved cylindrical bore geometries.</li>
                         </ul>
                     `
                 },
                 cp301: {
-                    tag: 'CP301 · DESIGN PROJECT',
+                    tag: 'PROJECT 02 · CP301 DESIGN PROJECT',
                     title: 'Ionization-Assisted Air Purifying Lattice',
                     html: `
-                        <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 font-mono text-xs space-y-1">
+                        <div class="p-4 rounded-2xl bg-white/[0.04] border border-sky-400/25 font-mono text-xs space-y-1">
                             <div><strong class="text-sky-400">Authors:</strong> Vijay Badugu (2022MEB1303) &amp; Aman Tadavi (2022MEB1355)</div>
                             <div><strong class="text-sky-400">Supervisor:</strong> Dr. Prabir Sarkar, Mechanical Engineering, IIT Ropar</div>
                         </div>
                         <p>60×120 cm seasoned pine wood <em>jali</em> window frame (30° inclined slats, stainless steel mesh) energized by a 7–10 kV DC Flyback transformer and logged across a 30-day NH-205 field trial via dual Arduino + ESP8266 stations.</p>
-                        <ul class="list-disc pl-5 space-y-1 font-mono text-xs">
+                        <ul class="list-disc pl-5 space-y-1.5 font-mono text-xs">
                             <li>PM2.5: -40.97% (95.4 → 56.3 µg/m³, p &lt; 0.0001)</li>
                             <li>PM10: -39.50% | H₂S: -38.50% | CO: -30.45% | NO₂: -16.90%</li>
                         </ul>
                     `
                 },
-                hs202: {
-                    tag: 'HS202 · ENVIRONMENTAL STUDY',
-                    title: 'Soil Pollution Due to Heavy Metal Wastage',
-                    html: `<p>Group 21 study (Badugu Vijay, Kota Lohith, Juhi Banoth, Mudu Narendra Nayak) examining Pb, Cd, Hg, and As soil contamination across Indian agricultural regions, backed by a 76-respondent survey on fertility loss (68.4% nutrient depletion, 64.5% structural disruption) and phytoremediation strategies.</p>`
-                },
                 barrel: {
-                    tag: 'RESEARCH POSTER · NOV 2025',
+                    tag: 'PROJECT 03 · RESEARCH POSTER (NOV 2025)',
                     title: 'Gun Barrel Ballistic Stress & Bore Treatment',
                     html: `<p>Presented at IIT Ropar under Dr. Harpreet Singh &amp; Dr. Pratik K. Ray, analyzing thick-walled Lamé hoop stresses (200–400 MPa) in AISI 4140/4150 steel barrels and bore life extension via duplex Ni/β-NiAl coatings, hard chrome, and nitriding.</p>`
                 },
+                hs202: {
+                    tag: 'PROJECT 04 · HS202 ENVIRONMENTAL STUDY',
+                    title: 'Soil Pollution Due to Heavy Metal Wastage',
+                    html: `<p>Group 21 study (Badugu Vijay, Kota Lohith, Juhi Banoth, Mudu Narendra Nayak) examining Pb, Cd, Hg, and As soil contamination across Indian agricultural regions, backed by a 76-respondent survey on fertility loss (68.4% nutrient depletion, 64.5% structural disruption) and phytoremediation strategies.</p>`
+                },
                 hs506: {
-                    tag: 'HS506 · MAR 2026',
+                    tag: 'PROJECT 05 · HS506 COGNITIVE LINGUISTICS',
                     title: 'Neurological & Emotional Mechanisms of Profanity',
                     html: `<p>Empirical survey and cognitive-linguistic study contrasting cortical language networks with subcortical limbic-basal ganglia pathways and L1 vs. L2 bilingual emotional resonance.</p>`
                 },
                 screenplay: {
-                    tag: 'ORIGINAL SCREENPLAY · OCT 2026',
+                    tag: 'CREATIVITY & STORYTELLING · OCT 2026',
                     title: 'Vijayawada Crime-Thriller Screenplay',
-                    html: `<p>15-page novel-style crime thriller script set along the Krishna River and urban corridors of Vijayawada, blending English scene direction with natural Telugu-English ("Tenglish") dialogue.</p>`
+                    html: `<p>Original 15-page novel-style crime thriller script set along the Krishna River and urban corridors of Vijayawada, blending cinematic English scene direction with natural Telugu-English ("Tenglish") dialogue.</p>`
                 }
             },
             cert: {
@@ -822,7 +1229,7 @@
                     tag: 'DEC 2026 · OFFICIAL SELECTION',
                     title: 'Samsung Members Star',
                     html: `
-                        <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 font-mono text-xs space-y-1">
+                        <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 font-mono text-xs space-y-1">
                             <div><strong class="text-emerald-400">Status:</strong> Officially Selected as Samsung Members Star</div>
                             <div><strong class="text-emerald-400">Issuer:</strong> Samsung India (Team Samsung Members)</div>
                             <div><strong class="text-emerald-400">Date:</strong> December 9, 2026</div>
@@ -832,7 +1239,9 @@
                 },
                 dgca: { tag: 'AVIATION // UAV', title: 'DGCA Certified Drone Pilot Training', html: `<p>Completed DGCA-compliant UAV ground school and multi-rotor flight training conducted by FlyQVision in association with IIT Bombay.</p>` },
                 googleai: { tag: 'AI CAPSTONE', title: 'Google AI Agents Intensive', html: `<p>Completed the 5-day Google &amp; Kaggle intensive program covering autonomous LLM agents, tool use, memory, and capstone deployment.</p>` },
-                jarurat: { tag: 'CERT-945CB75A', title: 'Public Relations Internship (190 Hours)', html: `<p>Awarded by Jarurat Care Foundation for completing 190 hours driving GI Cancer outreach and digital PR campaigns.</p>` }
+                jarurat: { tag: 'CERT-945CB75A', title: 'Public Relations Internship (190 Hours)', html: `<p>Awarded by Jarurat Care Foundation for completing 190 hours driving GI Cancer outreach and digital PR campaigns.</p>` },
+                mygov: { tag: 'GOVT OF INDIA', title: 'Consumer Awareness ("Jago Grahak Jago")', html: `<p>Issued by the Department of Consumer Affairs, Government of India &amp; MyGov.</p>` },
+                isp55: { tag: '07/01/2026', title: 'ISP 55 First Trainings Contest Webinar', html: `<p>Awarded by Internshala Student Partner Team for campus ambassador participation.</p>` }
             }
         };
 
